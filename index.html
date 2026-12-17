@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#09080f;--panel:#15121e;--panel2:#1c1728;--line:#342940;--text:#f5f0fa;--muted:#a99db5;--purple:#c77dff;--purple2:#8e43d7;--green:#6bdcb0;--red:#ff8196;--gold:#f0ca7a}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24152f 0%,var(--bg) 48%);color:var(--text);font-family:'DM Sans',sans-serif}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:20px 16px 70px}
+button,input,select,textarea{font:inherit}button{touch-action:manipulation;pointer-events:auto;position:relative;z-index:1}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:20px 16px 70px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px}.logo{line-height:1}.logo-main{font-family:'Pacifico',cursive;color:#d78bff;font-size:clamp(25px,5vw,42px);text-shadow:0 0 8px #b44bff,0 0 24px #8732d0}.logo-sub{font-size:12px;letter-spacing:3px;color:#fff;text-align:right;margin-top:4px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:8px}
 .ticker{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);margin:19px 0;padding:10px 0;color:#d5a2ff;font-size:11px;letter-spacing:4px}.ticker span{display:inline-block;padding-left:100%;animation:marquee 20s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
 .top-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:#211a2d;color:var(--text);padding:10px 13px;border-radius:11px;font-weight:600}.btn.primary{background:linear-gradient(110deg,#a64dff,#7138c8);border:0}.btn.ghost{background:transparent}.btn.danger{color:#ff9aaa;border-color:#69404b}
@@ -34,9 +34,19 @@ h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 13px}.row{display
 @keyframes introFade{to{opacity:1}}
 @keyframes introRise{from{transform:translateY(12px) scale(.98)}to{transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.intro-content,.intro-logo,.intro-kicker,.intro-lab,.intro-tagline,.intro-skip{animation:none;opacity:1}.intro-logo{filter:none;text-shadow:0 0 12px #d06cff}}
-\n</style>
+
+</style>
 </head>
 <body>
+<div id="introSplash" aria-label="Vicecityphone Lab intro">
+ <div class="intro-content">
+  <div class="intro-kicker">BUSINESS MANAGEMENT SYSTEM</div>
+  <div class="intro-logo">Vicecityphone</div>
+  <div class="intro-lab">LAB</div>
+  <div class="intro-tagline">THE WORLD IS YOURS</div>
+  <button class="intro-skip" type="button" onclick="closeIntro()">SKIP INTRO</button>
+ </div>
+</div>
 <div class="app">
 <header>
  <div>
@@ -44,8 +54,8 @@ h2{font-size:17px;margin:0 0 12px}h3{font-size:14px;margin:0 0 13px}.row{display
   <div class="eyebrow">BUSINESS MANAGEMENT SYSTEM</div>
  </div>
  <div class="top-actions">
-  <button class="privacy" id="privacyBtn" onclick="togglePrivacy()">â Hide Balance</button>
-  <button class="btn ghost" onclick="exportBackup()" title="Backup data">â§ Backup</button>
+  <button class="privacy" id="privacyBtn" onclick="togglePrivacy()">Hide Balance</button>
+  <button class="btn ghost" onclick="exportBackup()" title="Backup data">Backup</button>
  </div>
 </header>
 <div class="ticker"><span>THE WORLD IS YOURS â¦ THE WORLD IS YOURS â¦ THE WORLD IS YOURS â¦</span></div>
@@ -240,7 +250,7 @@ function totals(){let ins=db.transactions.filter(t=>t.type==='in').reduce((s,t)=
 function addLedger(type,note,category,scope,amount,date,ref=''){db.transactions.push({id:id('TX'),type,note,category,scope,amount:num(amount),date:date||today(),ref})}
 function go(tab){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));renderAll();window.scrollTo({top:0,behavior:'smooth'})}
 document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-tab]');if(b)go(b.dataset.tab)});
-function togglePrivacy(){hidden=!hidden;document.body.classList.toggle('hide-money',hidden);document.getElementById('privacyBtn').textContent=hidden?'â Show Balance':'â Hide Balance'}
+function togglePrivacy(){hidden=!hidden;document.body.classList.toggle('hide-money',hidden);document.getElementById('privacyBtn').textContent=hidden?'Show Balance':'Hide Balance'}
 function saveOpening(){let v=num(document.getElementById('openingInput').value);if(v<0)return alert('Saldo awal tidak valid.');db.opening=v;persist();alert('Saldo awal disimpan.')}
 function addTransaction(){let note=document.getElementById('txNote').value.trim(),amount=num(document.getElementById('txAmount').value);if(!note||amount<=0)return alert('Isi keterangan dan nominal yang valid.');addLedger(document.getElementById('txType').value,note,document.getElementById('txCategory').value,document.getElementById('txScope').value,amount,document.getElementById('txDate').value);document.getElementById('txNote').value='';document.getElementById('txAmount').value='';persist();alert('Transaksi dicatat.')}
 function addUnit(){let model=document.getElementById('uModel').value.trim(),buy=num(document.getElementById('uBuy').value);if(!model||buy<=0)return alert('Isi model dan harga beli.');let u={id:id('VC'),model,storage:document.getElementById('uStorage').value,condition:document.getElementById('uCondition').value,supplier:document.getElementById('uSupplier').value,buy,repair:num(document.getElementById('uRepair').value),other:num(document.getElementById('uOther').value),status:document.getElementById('uStatus').value,boughtAt:today()};db.units.push(u);addLedger('out','Pembelian '+model+' '+u.id,'Pembelian Stok','business',buy,today(),u.id);if(u.repair+u.other>0)addLedger('out','Biaya servis/kelengkapan '+model+' '+u.id,'Servis Unit','business',u.repair+u.other,today(),u.id);persist();alert('Unit terdaftar. Harga beli dan biaya awal unit sudah dicatat sebagai arus kas keluar.')}
@@ -273,7 +283,8 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 
 function closeIntro(){const el=document.getElementById('introSplash');if(el)el.classList.add('hide')}
 window.addEventListener('load',()=>{setTimeout(closeIntro,3200)});
-\ndocument.getElementById('txDate').value=today();document.getElementById('leadDate').value=today();renderAll();
+
+document.getElementById('txDate').value=today();document.getElementById('leadDate').value=today();renderAll();
 </script>
 </body>
 </html>
