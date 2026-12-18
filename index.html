@@ -1,261 +1,377 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090810">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d0b13">
 <title>ViceCityPhone LAB</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090810;--panel:#151321;--panel2:#1c192b;--purple:#a78bfa;--purple2:#7c3aed;--text:#f5f2ff;--muted:#928ca5;--line:#302b40;--green:#54d6a0;--red:#ff7188}
+:root{color-scheme:dark;--bg:#0d0b13;--panel:#191622;--line:#342d43;--muted:#a69eb5;--purple:#b995ff;--green:#69d6a5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38244e,transparent 38%),var(--bg);color:#f7f3ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,input,select{font:inherit}
-button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:20px 16px 100px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
-.brand{font-size:22px;font-weight:850;letter-spacing:-1px}
+button{border:0;border-radius:11px;padding:12px 15px;background:#8955d8;color:white;font-weight:700}
+button:disabled{opacity:.5}
+input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;background:#100e17;color:white}
+.wrap{max-width:1000px;margin:auto;padding:20px 15px 100px}
+.card{background:linear-gradient(145deg,#211c2d,#191622);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}
+.brand{font-size:22px;font-weight:900}
 .brand span{color:var(--purple)}
-.brand small{display:block;font-size:9px;letter-spacing:5px;color:#b9b1c9}
-.ticker{overflow:hidden;border-block:1px solid var(--line);padding:9px 0;color:var(--purple);font-size:10px;letter-spacing:4px;white-space:nowrap;margin-bottom:24px}
-.ticker div{animation:move 18s linear infinite}
-@keyframes move{to{transform:translateX(-50%)}}
-.topmeta{font-size:11px;color:var(--muted)}
-h1{font-size:25px;margin:0 0 6px;letter-spacing:-1px}
-h2{font-size:16px;margin:0 0 16px}
-.sub{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
-.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:17px;padding:16px;min-width:0}
-.metric-label{font-size:11px;color:var(--muted)}
-.metric{font-size:20px;font-weight:800;margin-top:10px;overflow-wrap:anywhere}
-.metric small{font-size:10px;color:var(--muted);font-weight:500}
-.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--purple)}
-.nav{display:flex;gap:7px;overflow:auto;padding:5px 0 16px;scrollbar-width:none}
-.nav button{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:11px 14px;border-radius:12px;white-space:nowrap;font-size:12px}
-.nav button.active{background:var(--purple2);color:white;border-color:var(--purple2)}
-.section{display:none}.section.active{display:block}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:15px}
-.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.btn{border:0;background:var(--purple2);color:white;border-radius:11px;padding:11px 14px;font-size:12px;font-weight:700}
-.btn.secondary{background:var(--panel2);border:1px solid var(--line)}
-.btn.danger{background:#522334}
-input,select{width:100%;background:#0d0b16;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:5px 0 12px;outline:none}
-input:focus,select:focus{border-color:var(--purple)}
-label{font-size:11px;color:var(--muted)}
+.brand small{display:block;font-size:9px;letter-spacing:5px;color:#c9bfd8}
+.muted{color:var(--muted);font-size:12px}
+.ticker{color:var(--purple);letter-spacing:4px;font-size:10px;padding:12px 0;border-block:1px solid var(--line);margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{font-size:21px;font-weight:850;margin-top:8px;overflow-wrap:anywhere}
+.label{font-size:11px;color:var(--muted)}
+.nav{display:flex;gap:6px;overflow:auto;margin:18px 0;position:sticky;top:0;background:#0d0b13;padding:8px 0;z-index:3}
+.nav button{background:#211c2d;color:#b9b0c9;font-size:11px;white-space:nowrap}
+.nav button.active{background:#8955d8;color:white}
+.section{display:none}
+.section.active{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:8px}
+.field{font-size:11px;color:var(--muted)}
 .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
 .full{grid-column:1/-1}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;font-size:11px;min-width:490px}
-th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-weight:500}
-td{color:#e9e3f4}
-.tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#302747;color:#c9b4ff}
-.empty{text-align:center;color:var(--muted);padding:25px;font-size:12px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-#auth{max-width:410px;margin:13vh auto;padding:25px}
-#auth .brand{margin-bottom:35px}
-.notice{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
-.toast{position:fixed;bottom:95px;left:50%;transform:translateX(-50%);background:#292238;border:1px solid var(--line);padding:12px 18px;border-radius:12px;font-size:12px;display:none;z-index:10;max-width:90%}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#100e19ee;border-top:1px solid var(--line);padding:12px;text-align:center;color:var(--muted);font-size:10px;backdrop-filter:blur(15px)}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.app{padding:30px}.metric{font-size:25px}}
+.center{min-height:100svh;display:grid;place-items:center;padding:18px}
+.auth{width:min(420px,100%)}
+.hidden{display:none!important}
+.green{color:var(--green)}
+.red{color:#ff8192}
+.pill{font-size:10px;color:var(--purple)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<div id="auth" class="panel">
- <div class="brand"><span>ViceCityPhone</span><small>LAB</small></div>
- <h1>Owner Access</h1>
- <p class="sub">Secure business workspace.</p>
- <label>Email owner</label><input id="email" type="email" placeholder="Email Supabase">
- <label>Password akun</label><input id="password" type="password" placeholder="Password">
- <label>Custom PIN</label><input id="pin" inputmode="numeric" type="password" maxlength="6" placeholder="PIN 6 digit">
- <button class="btn" style="width:100%" onclick="login()">SIGN IN</button>
- <p class="notice">Login menggunakan akun Supabase owner dan PIN aplikasi. Jangan bagikan password atau PIN kepada siapa pun.</p>
+
+<div id="gate" class="center">
+ <div class="card auth">
+  <div class="brand"><span>ViceCityPhone</span><small>LAB / OWNER ACCESS</small></div>
+  <div class="ticker">THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦</div>
+  <h2 id="gateTitle">Buat Custom PIN</h2>
+  <p class="muted" id="gateDesc">Buat PIN 6 digit. Jangan kirim PIN ke siapa pun.</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 6 digit">
+  <button id="pinBtn" style="width:100%">Lanjutkan</button>
+  <p id="pinMsg" class="muted"></p>
+  <p class="muted">PIN ini hanya mengunci aplikasi di browser/perangkat ini. Data tersimpan lokal, bukan cloud Supabase.</p>
+ </div>
 </div>
 
-<div class="app" id="app" hidden>
-<header>
- <div class="brand"><span>ViceCityPhone</span><small>LAB</small></div>
- <div style="text-align:right"><div class="topmeta">OWNER WORKSPACE</div><button class="btn secondary" onclick="logout()">Logout</button></div>
-</header>
-<div class="ticker"><div>THE WORLD IS YOURS　✦　VICECITYPHONE LAB　✦　THE WORLD IS YOURS　✦　VICECITYPHONE LAB　✦　</div></div>
-<div class="topmeta" id="today"></div>
-<h1>Business Overview</h1>
-<p class="sub">Pantau bisnis iPhone lu dari satu dashboard.</p>
-<div class="grid">
- <div class="card"><div class="metric-label">MODAL INVENTORY</div><div class="metric" id="capital">Rp0</div></div>
- <div class="card"><div class="metric-label">PROFIT TEREALISASI</div><div class="metric green" id="profit">Rp0</div></div>
- <div class="card"><div class="metric-label">UNIT AKTIF</div><div class="metric" id="units">0 <small>unit</small></div></div>
- <div class="card"><div class="metric-label">SALDO CASHFLOW</div><div class="metric purple" id="balance">Rp0</div></div>
+<div id="app" class="hidden">
+ <main class="wrap">
+  <header class="row">
+   <div class="brand"><span>ViceCityPhone</span><small>LAB / BUSINESS CONTROL</small></div>
+   <button id="lock">Kunci</button>
+  </header>
+  <div class="ticker">THE WORLD IS YOURS ✦ PRIVATE BUSINESS SYSTEM ✦</div>
+
+  <section id="home" class="section active">
+   <p class="muted">BUSINESS OVERVIEW</p>
+   <h1>Dashboard</h1>
+   <div class="grid">
+    <div class="card"><div class="label">MODAL STOK AKTIF</div><div class="metric" id="stock">Rp0</div></div>
+    <div class="card"><div class="label">PROFIT TEREALISASI</div><div class="metric green" id="profit">Rp0</div></div>
+    <div class="card"><div class="label">CASHFLOW BERSIH</div><div class="metric" id="cash">Rp0</div></div>
+    <div class="card"><div class="label">UNIT AKTIF</div><div class="metric" id="count">0</div></div>
+   </div>
+   <div class="card"><h3>Aktivitas terbaru</h3><div id="recent" class="muted">Belum ada transaksi.</div></div>
+  </section>
+
+  <section id="inventory" class="section">
+   <h1>Inventory</h1>
+   <div class="card">
+    <h3>Tambah unit</h3>
+    <form id="unitForm" class="formgrid">
+     <div class="field">Kode unit<input name="code" required placeholder="VCP-001"></div>
+     <div class="field">Model<input name="model" required placeholder="iPhone 11"></div>
+     <div class="field">Storage<input name="storage" placeholder="128GB"></div>
+     <div class="field">Harga beli<input name="buy" type="number" min="0" required></div>
+     <div class="field">Biaya repair<input name="repair" type="number" value="0"></div>
+     <div class="field">Biaya lain<input name="other" type="number" value="0"></div>
+     <div class="field">Target profit<input name="target" type="number" value="400000"></div>
+     <div class="field">Status
+      <select name="status">
+       <option>Ready</option><option>Repair</option><option>QC</option><option>Purchased</option>
+      </select>
+     </div>
+     <div class="field full">Catatan<input name="note"></div>
+     <div class="full"><button>Simpan unit</button></div>
+    </form>
+   </div>
+   <div id="units"></div>
+  </section>
+
+  <section id="finance" class="section">
+   <h1>Finance</h1>
+   <div class="card">
+    <h3>Catat transaksi</h3>
+    <form id="cashForm">
+     <div class="field">Jenis
+      <select name="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+     </div>
+     <div class="field">Kategori<input name="category" required placeholder="Penjualan / Operasional"></div>
+     <div class="field">Nominal<input name="amount" type="number" min="1" required></div>
+     <div class="field">Tanggal<input name="date" type="date" required></div>
+     <div class="field">Catatan<input name="note"></div>
+     <button>Simpan transaksi</button>
+    </form>
+   </div>
+   <div id="transactions"></div>
+  </section>
+
+  <section id="reports" class="section">
+   <h1>Reports</h1>
+   <div class="grid">
+    <div class="card"><div class="label">PEMASUKAN</div><div id="income" class="metric">Rp0</div></div>
+    <div class="card"><div class="label">PENGELUARAN</div><div id="expense" class="metric">Rp0</div></div>
+    <div class="card"><div class="label">PROFIT UNIT</div><div id="realized" class="metric green">Rp0</div></div>
+    <div class="card"><div class="label">NET CASHFLOW</div><div id="net" class="metric">Rp0</div></div>
+   </div>
+  </section>
+
+  <section id="settings" class="section">
+   <h1>Settings</h1>
+   <div class="card">
+    <h3>Keamanan</h3>
+    <button id="change">Ganti PIN</button>
+    <button id="backup">Backup JSON</button>
+    <p class="muted">Data tersimpan di browser ini. Backup secara berkala. PIN lokal bukan pengamanan server.</p>
+   </div>
+  </section>
+ </main>
+
+ <nav class="nav">
+  <button class="active" data-tab="home">⌂ Home</button>
+  <button data-tab="inventory">▣ Inventory</button>
+  <button data-tab="finance">↕ Finance</button>
+  <button data-tab="reports">▥ Reports</button>
+  <button data-tab="settings">⚙ Settings</button>
+ </nav>
 </div>
-<div class="nav">
- <button class="active" onclick="tab('dashboard',this)">Overview</button>
- <button onclick="tab('inventory',this)">Inventory</button>
- <button onclick="tab('cashflow',this)">Cashflow</button>
- <button onclick="tab('reports',this)">Reports</button>
- <button onclick="tab('settings',this)">Settings</button>
-</div>
-
-<section class="section active" id="dashboard">
- <div class="panel">
-  <div class="panelhead"><h2>Latest Transactions</h2><button class="btn secondary" onclick="refresh()">Refresh</button></div>
-  <div id="latest" class="empty">Memuat transaksi...</div>
- </div>
- <div class="panel">
-  <h2>Quick Actions</h2>
-  <div class="actions">
-   <button class="btn" onclick="tab('inventory',document.querySelectorAll('.nav button')[1]);openUnit()">+ Add Unit</button>
-   <button class="btn secondary" onclick="tab('cashflow',document.querySelectorAll('.nav button')[2]);openCash()">+ Cashflow</button>
-  </div>
- </div>
-</section>
-
-<section class="section" id="inventory">
- <div class="panel">
-  <div class="panelhead"><h2>Inventory Management</h2><button class="btn" onclick="openUnit()">+ Add Unit</button></div>
-  <div class="tablewrap"><table><thead><tr><th>Unit</th><th>Modal Total</th><th>Target Jual</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="inventoryRows"></tbody></table></div>
- </div>
- <div class="panel" id="unitForm" hidden>
-  <h2>Tambah Unit iPhone</h2>
-  <div class="formgrid">
-   <div><label>Model</label><input id="uModel" placeholder="iPhone 11 Pro"></div>
-   <div><label>Storage</label><select id="uStorage"><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option></select></div>
-   <div><label>Harga beli</label><input id="uBuy" type="number" placeholder="3000000"></div>
-   <div><label>Biaya servis</label><input id="uRepair" type="number" placeholder="0"></div>
-   <div><label>Biaya lain</label><input id="uOther" type="number" placeholder="0"></div>
-   <div><label>Status</label><select id="uStatus"><option>Ready</option><option>Repair</option><option>QC</option></select></div>
-   <div class="full"><label>Supplier / catatan</label><input id="uNote" placeholder="Nama supplier"></div>
-  </div>
-  <div class="card" style="margin-bottom:12px"><div class="metric-label">TOTAL MODAL</div><div class="metric" id="unitCost">Rp0</div><div class="sub">Target jual otomatis: modal + Rp400.000</div></div>
-  <div class="actions"><button class="btn" onclick="saveUnit()">Simpan Unit</button><button class="btn secondary" onclick="closeUnit()">Batal</button></div>
- </div>
-</section>
-
-<section class="section" id="cashflow">
- <div class="panel">
-  <div class="panelhead"><h2>Cashflow Ledger</h2><button class="btn" onclick="openCash()">+ Catat</button></div>
-  <div class="tablewrap"><table><thead><tr><th>Tanggal</th><th>Tipe</th><th>Keterangan</th><th>Nominal</th></tr></thead><tbody id="cashRows"></tbody></table></div>
- </div>
- <div class="panel" id="cashForm" hidden>
-  <h2>Catat Cashflow</h2>
-  <label>Tipe transaksi</label><select id="cType"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
-  <label>Kategori</label><select id="cCategory"><option>Penjualan</option><option>Operasional</option><option>Gaji</option><option>Transportasi</option><option>Lainnya</option></select>
-  <label>Keterangan</label><input id="cNote" placeholder="Catatan transaksi">
-  <label>Nominal (Rupiah)</label><input id="cAmount" type="number" placeholder="500000">
-  <div class="actions"><button class="btn" onclick="saveCash()">Simpan</button><button class="btn secondary" onclick="closeCash()">Batal</button></div>
- </div>
-</section>
-
-<section class="section" id="reports">
- <div class="panel">
-  <h2>Business Report</h2>
-  <p class="sub">Ringkasan transaksi minggu berjalan.</p>
-  <div class="grid">
-   <div><div class="metric-label">PEMASUKAN</div><div class="metric green" id="weekIn">Rp0</div></div>
-   <div><div class="metric-label">PENGELUARAN</div><div class="metric red" id="weekOut">Rp0</div></div>
-   <div><div class="metric-label">NET CASHFLOW</div><div class="metric" id="weekNet">Rp0</div></div>
-   <div><div class="metric-label">UNIT TERJUAL</div><div class="metric" id="soldCount">0</div></div>
-  </div>
- </div>
-</section>
-
-<section class="section" id="settings">
- <div class="panel">
-  <h2>Workspace Settings</h2>
-  <label>Nama bisnis</label><input id="businessName" value="ViceCityPhone">
-  <button class="btn" onclick="saveSettings()">Simpan Pengaturan</button>
-  <p class="notice">Data disimpan pada database Supabase. Akses data tetap bergantung pada autentikasi dan kebijakan RLS.</p>
- </div>
- <div class="panel">
-  <h2>Security</h2>
-  <p class="sub">Akun owner Supabase mengendalikan akses. Custom PIN adalah lapisan verifikasi tambahan di aplikasi, bukan pengganti autentikasi server.</p>
-  <button class="btn secondary" onclick="logout()">Lock / Logout</button>
- </div>
-</section>
-</div>
-<div class="bottom">VICECITYPHONE LAB · PRIVATE OWNER WORKSPACE</div>
-<div class="toast" id="toast"></div>
 
 <script>
-const SUPABASE_URL="https://mesddbdparjllqoqqdhr.supabase.co";
-const SUPABASE_KEY="sb_publishable_axPPnAJqdcx-wjcEwtWWWg_NCGgXOEp";
-const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let user=null,inventory=[],transactions=[],settings={};
+const DB='vcpl_data_v1',PH='vcpl_pin_hash',PS='vcpl_pin_salt';
+let data={units:[],tx:[]},mode='create',stage=1,first='';
 
-const money=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
-const el=id=>document.getElementById(id);
-function msg(t){el("toast").textContent=t;el("toast").style.display="block";setTimeout(()=>el("toast").style.display="none",2600)}
-function tab(name,btn){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));el(name).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active")}
-async function login(){
- const email=el("email").value.trim(),password=el("password").value,pin=el("pin").value;
- if(!email||!password||!/^\d{6}$/.test(pin)){msg("Isi email, password, dan PIN 6 digit.");return}
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error){msg(error.message);return}
- user=data.user;
- const {data:profile,error:e}=await db.from("vcp_settings").select("*").eq("owner_id",user.id).maybeSingle();
- if(e){msg("Database settings belum siap: "+e.message);await db.auth.signOut();return}
- if(!profile){msg("Owner belum terdaftar di vcp_settings. Jalankan SQL setup.");await db.auth.signOut();return}
- const pinHash=await hash(pin);
- if(profile.pin_hash!==pinHash){msg("PIN tidak cocok.");await db.auth.signOut();return}
- settings=profile;el("auth").hidden=true;el("app").hidden=false;el("businessName").value=profile.business_name||"ViceCityPhone";await refresh();
+const $=x=>document.getElementById(x);
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(+n||0);
+const today=()=>new Date().toLocaleDateString('en-CA');
+
+async function hash(p,s){
+ const input=s+':'+p;
+ if(globalThis.crypto?.subtle&&globalThis.TextEncoder){
+  const b=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+ }
+ let h1=2166136261,h2=0x9e3779b9;
+ for(let i=0;i<input.length;i++){
+  let c=input.charCodeAt(i);
+  h1=Math.imul(h1^c,16777619);
+  h2=Math.imul(h2+c,2246822519);
+  h2^=h2>>>13;
+ }
+ return (h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0');
 }
-async function hash(value){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(value));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-async function logout(){await db.auth.signOut();user=null;el("app").hidden=true;el("auth").hidden=false}
-async function refresh(){
- if(!user)return;
- const [a,b]=await Promise.all([
-  db.from("vcp_inventory").select("*").order("created_at",{ascending:false}),
-  db.from("vcp_transactions").select("*").order("created_at",{ascending:false})
- ]);
- if(a.error||b.error){msg((a.error||b.error).message);return}
- inventory=a.data||[];transactions=b.data||[];render();
+
+function gate(){
+ $('app').classList.add('hidden');
+ $('gate').classList.remove('hidden');
+ $('pin').value='';
+ mode=localStorage.getItem(PH)?'verify':'create';
+ stage=1;
+ $('gateTitle').textContent=mode==='create'?'Buat Custom PIN':'Masukkan Custom PIN';
+ $('gateDesc').textContent=mode==='create'?'Buat PIN 6 digit.':'Masukkan PIN untuk membuka aplikasi.';
+ $('pinMsg').textContent='';
 }
+
+async function pinSubmit(){
+ const btn=$('pinBtn');
+ btn.disabled=true;
+ try{
+  let p=$('pin').value.trim();
+
+  if(!/^\d{6}$/.test(p)){
+   $('pinMsg').textContent='PIN harus tepat 6 angka.';
+   return;
+  }
+
+  if(mode==='verify'){
+   if(await hash(p,localStorage.getItem(PS))!==localStorage.getItem(PH)){
+    $('pinMsg').textContent='PIN salah. Coba lagi.';
+    return;
+   }
+   unlock();
+   return;
+  }
+
+  if(stage===1){
+   first=p;
+   stage=2;
+   $('gateTitle').textContent='Konfirmasi PIN';
+   $('gateDesc').textContent='Masukkan ulang 6 angka PIN yang sama.';
+   $('pinMsg').textContent='';
+   $('pin').value='';
+   $('pin').focus();
+   return;
+  }
+
+  if(p!==first){
+   stage=1;
+   first='';
+   $('gateTitle').textContent='Buat Custom PIN';
+   $('gateDesc').textContent='PIN tidak cocok. Buat PIN baru.';
+   $('pinMsg').textContent='Kedua PIN berbeda. Ulangi dari awal.';
+   $('pin').value='';
+   $('pin').focus();
+   return;
+  }
+
+  let s=globalThis.crypto?.randomUUID?.()||
+   ('vc-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+
+  localStorage.setItem(PS,s);
+  localStorage.setItem(PH,await hash(p,s));
+  $('pinMsg').textContent='';
+  unlock();
+
+ }catch(err){
+  $('pinMsg').textContent='Gagal menyimpan PIN. Buka aplikasi di Safari biasa, bukan mode privat.';
+  console.error(err);
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+function unlock(){
+ $('gate').classList.add('hidden');
+ $('app').classList.remove('hidden');
+ render();
+}
+
+$('pinBtn').onclick=pinSubmit;
+$('pin').onkeydown=e=>{if(e.key==='Enter')pinSubmit()};
+$('lock').onclick=gate;
+
+document.querySelectorAll('.nav button').forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+ };
+});
+
+function save(){
+ localStorage.setItem(DB,JSON.stringify(data));
+ render();
+}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
 function render(){
- const active=inventory.filter(x=>x.status!=="Sold");
- const capital=active.reduce((s,x)=>s+Number(x.buy_price)+Number(x.repair_cost)+Number(x.other_cost),0);
- const profit=inventory.filter(x=>x.status==="Sold").reduce((s,x)=>s+Number(x.sale_price)-Number(x.buy_price)-Number(x.repair_cost)-Number(x.other_cost),0);
- const balance=transactions.reduce((s,x)=>s+(x.type==="income"?1:-1)*Number(x.amount),0);
- el("capital").textContent=money(capital);el("profit").textContent=money(profit);el("units").innerHTML=active.length+' <small>unit</small>';el("balance").textContent=money(balance);
- el("inventoryRows").innerHTML=inventory.map(x=>`<tr><td>${esc(x.model)} ${esc(x.storage)}<br><span class="sub">${esc(x.note||"")}</span></td><td>${money(Number(x.buy_price)+Number(x.repair_cost)+Number(x.other_cost))}</td><td>${money(Number(x.buy_price)+Number(x.repair_cost)+Number(x.other_cost)+400000)}</td><td><span class="tag">${esc(x.status)}</span></td><td>${x.status==="Sold"?"Terjual":`<button class="btn" onclick="sellUnit('${x.id}')">Jual</button>`}</td></tr>`).join("")||'<tr><td colspan="5" class="empty">Belum ada inventory.</td></tr>';
- el("cashRows").innerHTML=transactions.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString("id-ID")}</td><td>${x.type==="income"?"Masuk":"Keluar"}</td><td>${esc(x.category)} · ${esc(x.note||"")}</td><td class="${x.type==="income"?"green":"red"}">${x.type==="income"?"+":"-"}${money(x.amount)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>';
- el("latest").innerHTML=transactions.slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>${esc(x.category)}<br><small class="sub">${esc(x.note||"")}</small></span><b class="${x.type==="income"?"green":"red"}">${x.type==="income"?"+":"-"}${money(x.amount)}</b></div>`).join("")||"Belum ada transaksi.";
- const now=new Date(),start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);
- const week=transactions.filter(x=>new Date(x.created_at)>=start),inc=week.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount),0),out=week.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount),0);
- el("weekIn").textContent=money(inc);el("weekOut").textContent=money(out);el("weekNet").textContent=money(inc-out);el("soldCount").textContent=inventory.filter(x=>x.status==="Sold"&&new Date(x.updated_at||x.created_at)>=start).length;
+ let active=data.units.filter(x=>x.status!=='Sold');
+ let sold=data.units.filter(x=>x.status==='Sold');
+ let stock=active.reduce((s,x)=>s+x.buy+x.repair+x.other,0);
+ let profit=sold.reduce((s,x)=>s+x.sale-x.buy-x.repair-x.other,0);
+ let inc=data.tx.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ let out=data.tx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+
+ $('stock').textContent=money(stock);
+ $('profit').textContent=money(profit);
+ $('cash').textContent=money(inc-out);
+ $('count').textContent=active.length;
+ $('income').textContent=money(inc);
+ $('expense').textContent=money(out);
+ $('realized').textContent=money(profit);
+ $('net').textContent=money(inc-out);
+
+ $('units').innerHTML=data.units.map((x,i)=>`
+  <div class="item">
+   <div class="row"><b>${esc(x.model)} ${esc(x.storage)}</b><span class="pill">${esc(x.status)}</span></div>
+   <p class="muted">${esc(x.code)} · Modal ${money(x.buy+x.repair+x.other)} · Target ${money(x.buy+x.repair+x.other+x.target)}</p>
+   ${x.status!=='Sold'?`<button onclick="sell(${i})">Catat penjualan</button>`:`<span class="green">Terjual ${money(x.sale)}</span>`}
+  </div>
+ `).join('')||'<p class="muted">Belum ada unit.</p>';
+
+ $('transactions').innerHTML=data.tx.slice().reverse().map(x=>`
+  <div class="item row">
+   <span>${esc(x.category)}<small class="muted" style="display:block">${esc(x.date)} ${esc(x.note)}</small></span>
+   <b class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'}${money(x.amount)}</b>
+  </div>
+ `).join('')||'<p class="muted">Belum ada transaksi.</p>';
+
+ $('recent').innerHTML=data.tx.slice(-5).reverse().map(x=>
+  `<div class="item row">${esc(x.category)} <b>${money(x.amount)}</b></div>`
+ ).join('')||'Belum ada transaksi.';
 }
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openUnit(){el("unitForm").hidden=false}
-function closeUnit(){el("unitForm").hidden=true}
-function openCash(){el("cashForm").hidden=false}
-function closeCash(){el("cashForm").hidden=true}
-["uBuy","uRepair","uOther"].forEach(id=>el(id).addEventListener("input",()=>{el("unitCost").textContent=money(+el("uBuy").value+(+el("uRepair").value||0)+(+el("uOther").value||0))}));
-async function saveUnit(){
- const model=el("uModel").value.trim();if(!model){msg("Isi model iPhone.");return}
- const row={owner_id:user.id,model,storage:el("uStorage").value,buy_price:+el("uBuy").value||0,repair_cost:+el("uRepair").value||0,other_cost:+el("uOther").value||0,status:el("uStatus").value,note:el("uNote").value};
- const {error}=await db.from("vcp_inventory").insert(row);if(error){msg(error.message);return}
- closeUnit();["uModel","uBuy","uRepair","uOther","uNote"].forEach(id=>el(id).value="");msg("Unit tersimpan.");await refresh();
+
+$('unitForm').onsubmit=e=>{
+ e.preventDefault();
+ let f=Object.fromEntries(new FormData(e.target));
+ data.units.push({
+  code:f.code,model:f.model,storage:f.storage,
+  buy:+f.buy,repair:+f.repair,other:+f.other,
+  target:+f.target,status:f.status,note:f.note,sale:0
+ });
+ save();
+ e.target.reset();
+ e.target.target.value=400000;
+};
+
+$('cashForm').onsubmit=e=>{
+ e.preventDefault();
+ let f=Object.fromEntries(new FormData(e.target));
+ data.tx.push({
+  type:f.type,category:f.category,amount:+f.amount,
+  date:f.date,note:f.note
+ });
+ save();
+ e.target.reset();
+ e.target.date.value=today();
+};
+
+function sell(i){
+ let n=Number(prompt('Harga jual (Rupiah):'));
+ if(!Number.isFinite(n)||n<=0)return;
+ let x=data.units[i];
+ x.status='Sold';
+ x.sale=n;
+ data.tx.push({
+  type:'income',category:'Penjualan unit',
+  amount:n,date:today(),note:x.model+' '+x.storage
+ });
+ save();
 }
-async function saveCash(){
- const amount=+el("cAmount").value;if(amount<=0){msg("Nominal harus lebih dari nol.");return}
- const row={owner_id:user.id,type:el("cType").value,category:el("cCategory").value,note:el("cNote").value,amount};
- const {error}=await db.from("vcp_transactions").insert(row);if(error){msg(error.message);return}
- closeCash();el("cAmount").value="";el("cNote").value="";msg("Transaksi tersimpan.");await refresh();
-}
-async function sellUnit(id){
- const unit=inventory.find(x=>x.id===id);if(!unit)return;
- const raw=prompt("Masukkan harga jual (angka Rupiah):");if(raw===null)return;
- const price=Number(raw);if(!Number.isFinite(price)||price<=0){msg("Harga jual tidak valid.");return}
- const {error}=await db.from("vcp_inventory").update({status:"Sold",sale_price:price,updated_at:new Date().toISOString()}).eq("id",id).eq("owner_id",user.id);
- if(error){msg(error.message);return}
- const {error:e}=await db.from("vcp_transactions").insert({owner_id:user.id,type:"income",category:"Penjualan unit",note:unit.model+" "+unit.storage,amount:price});
- if(e){msg("Unit terjual, tetapi transaksi cashflow gagal: "+e.message);await refresh();return}
- msg("Penjualan dicatat.");await refresh();
-}
-async function saveSettings(){
- const {error}=await db.from("vcp_settings").update({business_name:el("businessName").value}).eq("owner_id",user.id);
- if(error){msg(error.message);return}msg("Pengaturan tersimpan.");await refresh();
-}
-el("today").textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+$('change').onclick=async()=>{
+ let old=prompt('PIN lama:');
+ if(old===null)return;
+ if(await hash(old,localStorage.getItem(PS))!==localStorage.getItem(PH)){
+  alert('PIN lama salah');
+  return;
+ }
+ localStorage.removeItem(PH);
+ localStorage.removeItem(PS);
+ gate();
+};
+
+$('backup').onclick=()=>{
+ let a=document.createElement('a');
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ a.href=URL.createObjectURL(blob);
+ a.download='vicecityphone-backup.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
+try{
+ data=JSON.parse(localStorage.getItem(DB))||data;
+}catch(e){}
+
+$('cashForm').date.value=today();
+gate();
 </script>
 </body>
 </html>
