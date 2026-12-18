@@ -7,94 +7,141 @@
 <meta name="theme-color" content="#09080f">
 <title>ViceCityPhone's Lab</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
-
 <style>
 :root{
  --bg:#09080f;
- --panel:#14121e;
- --panel2:#1b1828;
- --line:#302940;
- --text:#f5f1fa;
- --muted:#a49bb4;
- --purple:#bd7aff;
- --purple2:#8e42ff;
- --green:#67ddb0;
- --red:#ff8296;
- --gold:#f0c879;
+ --card:#171321;
+ --line:#342940;
+ --text:#f5f0fa;
+ --muted:#a99db5;
+ --purple:#bd70f5;
+ --green:#6bdcb0;
+ --red:#ff8196;
+ --gold:#f0ca7a;
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:'DM Sans',sans-serif;
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
 }
-.app{max-width:1100px;margin:auto;padding:20px 16px 70px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-family:'Pacifico',cursive;font-size:30px;color:#d4a0ff;
- text-shadow:0 0 8px #a34cff,0 0 22px #8e42ff}
-.subtitle{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:5px}
-.version{font-size:11px;color:var(--purple);border:1px solid var(--line);padding:7px 10px;border-radius:20px}
-.ticker{
- overflow:hidden;white-space:nowrap;margin:20px 0;
- border-top:1px solid var(--line);border-bottom:1px solid var(--line);
- padding:11px 0;color:#d5a5ff;font-size:11px;letter-spacing:4px;
-}
-.ticker span{display:inline-block;padding-left:100%;animation:scroll 17s linear infinite}
-@keyframes scroll{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:0}}
-h2{font-size:22px;margin:15px 0 5px}
-h3{font-size:15px;margin:0 0 14px}
-small,.muted{color:var(--muted)}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px}
-button{font-family:inherit;cursor:pointer}
-.nav button{
- white-space:nowrap;background:var(--panel);color:var(--muted);
- border:1px solid var(--line);padding:11px 14px;border-radius:12px
-}
-.nav button.active{background:#332044;color:#e6c7ff;border-color:#9655cf}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{
- background:linear-gradient(145deg,var(--panel2),var(--panel));
- border:1px solid var(--line);border-radius:17px;padding:17px;margin:12px 0;
- box-shadow:0 8px 24px #00000020
-}
-.hero{
- background:radial-gradient(ellipse at top right,#48236b 0%,#20172e 42%,#14121e 85%);
- border:1px solid #593778;border-radius:19px;padding:22px;margin:15px 0
-}
-.label{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
-.metric{font-size:24px;font-weight:700;margin:10px 0}
-.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
-.purple{color:var(--purple)}
+button,input,select{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.app{max-width:1000px;margin:auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-size:28px;font-weight:800;color:var(--purple);letter-spacing:-1px}
+.brand-sub{font-size:10px;letter-spacing:4px;text-align:right;color:white}
+.tagline{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:7px}
 .btn{
- border:1px solid var(--line);background:#211b30;color:var(--text);
- padding:11px 14px;border-radius:11px;font-weight:600
+ border:1px solid var(--line);
+ background:#211a2d;
+ color:var(--text);
+ padding:11px 14px;
+ border-radius:12px;
+ font-weight:600;
 }
-.primary{background:linear-gradient(110deg,#a64dff,#7138c8);border:0;color:white}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.field{margin:12px 0}
-.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
-input,select{
- width:100%;padding:12px;background:#0d0b15;color:white;
- border:1px solid #3a3049;border-radius:10px;font:inherit
+.btn.primary{background:linear-gradient(110deg,#a64dff,#7138c8);border:0}
+.btn.danger{color:var(--red)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:20px 0 15px}
+.nav button{
+ flex-shrink:0;
+ background:var(--card);
+ border:1px solid var(--line);
+ color:var(--muted);
+ padding:12px 16px;
+ border-radius:14px;
 }
-input:focus,select:focus{outline:1px solid var(--purple)}
+.nav button.active{background:#39234b;color:white;border-color:var(--purple)}
 .section{display:none}
 .section.active{display:block}
-.tablewrap{overflow-x:auto}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 18px}
+h1{font-size:24px;margin:0}
+h2{font-size:18px;margin:0 0 14px}
+h3{font-size:15px;margin:0 0 12px}
+small,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.home-metric{
+ background:linear-gradient(145deg,#1b1726,#15121e);
+ border:1px solid var(--line);
+ border-radius:21px;
+ padding:17px;
+ margin-bottom:13px;
+ min-width:0;
+}
+.home-metric{min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.metric-label{font-size:11px;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase}
+.metric{font-size:clamp(21px,5vw,28px);font-weight:750;overflow-wrap:anywhere}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
+.field{margin:13px 0}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+input,select{
+ width:100%;
+ padding:13px;
+ border-radius:11px;
+ border:1px solid #40334f;
+ background:#0e0b15;
+ color:white;
+ outline:none;
+}
+input:focus,select:focus{border-color:var(--purple)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.home-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.home-menu button{
+ min-height:75px;
+ text-align:left;
+ padding:14px;
+ border-radius:15px;
+ border:1px solid var(--line);
+ background:#1c1728;
+ color:white;
+ font-weight:650;
+}
+.home-menu button span{color:var(--purple);font-size:20px;margin-right:7px}
+.table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}
+td,th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px}
 th{color:var(--muted);font-weight:500}
-.tag{background:#332044;color:#dabaff;padding:5px 9px;border-radius:20px;font-size:10px}
-.notice{background:#2c2038;border:1px solid #68418a;color:#e4c9ff;padding:12px;border-radius:11px;font-size:12px;margin:12px 0}
-.bar{height:7px;background:#30283b;border-radius:20px;overflow:hidden}
-.bar span{display:block;height:100%;background:linear-gradient(90deg,#8241d9,#d18aff)}
-.hide-money .sensitive{filter:blur(9px);user-select:none}
-.privacy{border:1px solid #69468a;color:#dfbdff;background:#21182c;padding:8px 12px;border-radius:20px;font-size:11px}
-.report-date{color:var(--purple);font-size:12px;margin-bottom:14px}
-@media(min-width:720px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.notice{background:#2a2035;border:1px solid #62447b;padding:13px;border-radius:13px;font-size:12px;line-height:1.5;color:#e7d4f4}
+.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+.pill{font-size:10px;background:#352344;color:#e2c5ff;padding:6px 10px;border-radius:20px}
+.result{border:1px solid var(--purple);background:#24182f;padding:14px;border-radius:13px;margin-top:12px}
+.hide-money .sensitive{font-size:0!important}
+.hide-money .sensitive:after{content:"********";font-size:inherit}
+
+/* RUNNING TICKER */
+.ticker{
+ overflow:hidden;
+ white-space:nowrap;
+ border-block:1px solid var(--line);
+ margin:22px 0;
+ padding:12px 0;
+ color:#d5a2ff;
+ font-size:11px;
+ letter-spacing:4px;
+}
+.ticker-track{
+ display:flex;
+ width:max-content;
+ animation:tickerMove 22s linear infinite;
+}
+.ticker-track span{
+ flex-shrink:0;
+ padding-right:30px;
+}
+@keyframes tickerMove{
+ from{transform:translateX(0)}
+ to{transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker-track{animation:none}
+}
+@media(min-width:700px){
+ .app{padding:25px}
+ .grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 
@@ -103,350 +150,475 @@ th{color:var(--muted);font-weight:500}
 
 <header>
  <div>
-  <div class="brand">ViceCity</div>
-  <div class="subtitle">PHONE'S LAB · BUSINESS MANAGEMENT</div>
+  <div class="brand">ViceCityPhone</div>
+  <div class="brand-sub">LAB</div>
+  <div class="tagline">BUSINESS MANAGEMENT SYSTEM</div>
  </div>
- <span class="version">FINANCE SYSTEM</span>
+ <div class="actions">
+  <button class="btn" onclick="toggleBalance()">Hide Balance</button>
+  <button class="btn" onclick="backup()">Backup</button>
+ </div>
 </header>
 
-<div class="ticker"><span>THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦</span></div>
+<div class="ticker">
+ <div class="ticker-track">
+  <span>THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ </span>
+  <span>THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ </span>
+ </div>
+</div>
 
 <nav class="nav">
- <button class="active" onclick="show('dashboard',this)">Dashboard</button>
- <button onclick="show('cashflow',this)">Cashflow</button>
- <button onclick="show('inventory',this)">Inventory</button>
- <button onclick="show('calculator',this)">Profit Calculator</button>
- <button onclick="show('weekly',this)">Weekly Report</button>
+ <button class="active" onclick="go('dashboard',this)">Overview</button>
+ <button onclick="go('cashflow',this)">Cashflow</button>
+ <button onclick="go('inventory',this)">Inventory</button>
+ <button onclick="go('reports',this)">Reports</button>
+ <button onclick="go('settings',this)">Settings</button>
 </nav>
 
-<main>
-
 <section id="dashboard" class="section active">
- <div class="actions" style="justify-content:space-between;align-items:center">
-  <div><h2>Overview</h2><small>Financial command center</small></div>
-  <button class="privacy" onclick="togglePrivacy()" id="privacyBtn">◉ Hide Balance</button>
- </div>
-
- <div class="hero">
-  <div class="label">Total saldo berjalan</div>
-  <div class="metric sensitive" id="balance">Rp0</div>
-  <small id="openingText"></small>
+ <div class="heading">
+  <h1>Business Overview</h1>
+  <span class="pill">OWNER DASHBOARD</span>
  </div>
 
  <div class="grid">
-  <div class="card"><div class="label">Total pemasukan</div><div class="metric green sensitive" id="totalIn">Rp0</div></div>
-  <div class="card"><div class="label">Total pengeluaran</div><div class="metric red sensitive" id="totalOut">Rp0</div></div>
-  <div class="card"><div class="label">Modal stok aktif</div><div class="metric gold sensitive" id="stockValue">Rp0</div></div>
-  <div class="card"><div class="label">Profit terealisasi</div><div class="metric green sensitive" id="profit">Rp0</div></div>
- </div>
-
- <div class="actions">
-  <button class="btn primary" onclick="show('cashflow')">+ Catat transaksi</button>
-  <button class="btn" onclick="show('inventory')">+ Tambah unit</button>
+  <div class="home-metric">
+   <div class="metric-label">Modal stok aktif</div>
+   <div class="metric gold sensitive" id="dashStock">Rp0</div>
+  </div>
+  <div class="home-metric">
+   <div class="metric-label">Profit terealisasi</div>
+   <div class="metric green sensitive" id="dashProfit">Rp0</div>
+  </div>
+  <div class="home-metric">
+   <div class="metric-label">Inventory snapshot</div>
+   <div class="metric" id="dashUnits">0 unit</div>
+   <small id="dashProcess">0 unit dalam proses</small>
+  </div>
+  <div class="home-metric">
+   <div class="metric-label">Available cash</div>
+   <div class="metric sensitive" id="dashBalance">Rp0</div>
+   <small>Saldo berjalan</small>
+  </div>
  </div>
 
  <div class="card">
-  <h3>Inventory overview</h3>
-  <div id="stockSummary" class="muted"></div>
- </div>
- <div class="card">
-  <h3>Transaksi terbaru</h3>
+  <div class="row">
+   <h2>Latest transactions</h2>
+   <button class="btn" onclick="go('cashflow')">Lihat semua</button>
+  </div>
   <div id="recent"></div>
+ </div>
+
+ <div class="card">
+  <h2>Quick actions</h2>
+  <div class="home-menu">
+   <button onclick="go('cashflow')"><span>＋</span>Catat transaksi</button>
+   <button onclick="go('inventory')"><span>▣</span>Tambah unit</button>
+   <button onclick="go('reports')"><span>▤</span>Lihat laporan</button>
+  </div>
+  <div class="notice" style="margin-top:13px">
+   Catat pembelian dan biaya per unit secara konsisten agar laporan bisnis tetap akurat.
+  </div>
  </div>
 </section>
 
 <section id="cashflow" class="section">
- <h2>Cashflow Management</h2>
- <p class="muted">Semua pemasukan dan pengeluaran tercatat.</p>
+ <div class="heading"><h1>Cashflow Center</h1></div>
 
  <div class="card">
-  <h3>Saldo awal</h3>
-  <div class="field"><label>Uang awal (Rp)</label><input type="number" id="opening" value="7000000"></div>
+  <h2>Saldo awal</h2>
+  <div class="field">
+   <label>Saldo awal (Rp)</label>
+   <input id="opening" type="number" min="0" placeholder="Contoh: 5000000">
+  </div>
   <button class="btn primary" onclick="saveOpening()">Simpan saldo awal</button>
  </div>
 
  <div class="card">
-  <h3>Tambah transaksi</h3>
-  <div class="field"><label>Tanggal</label><input type="date" id="txDate"></div>
-  <div class="field"><label>Jenis transaksi</label>
-   <select id="txType"><option value="out">Pengeluaran</option><option value="in">Pemasukan</option></select>
-  </div>
-  <div class="field"><label>Keterangan</label><input id="txNote" placeholder="Contoh: bakso, bensin, penjualan iPhone"></div>
-  <div class="field"><label>Kategori</label>
-   <select id="txCategory">
-    <option>Makan</option><option>Transportasi</option><option>Upah</option>
-    <option>Pembelian Stok</option><option>Servis</option><option>Operasional</option>
-    <option>Penjualan</option><option>Modal</option><option>Lainnya</option>
+  <h2>Tambah transaksi</h2>
+  <div class="field"><label>Tanggal</label><input id="txDate" type="date"></div>
+  <div class="field">
+   <label>Jenis transaksi</label>
+   <select id="txType">
+    <option value="in">Pemasukan</option>
+    <option value="out">Pengeluaran</option>
    </select>
   </div>
-  <div class="field"><label>Penggunaan</label>
-   <select id="txScope"><option value="personal">Pribadi</option><option value="business">Bisnis</option></select>
+  <div class="field">
+   <label>Kategori</label>
+   <select id="txCategory">
+    <option>Operasional</option>
+    <option>Penjualan</option>
+    <option>Pembelian Stok</option>
+    <option>Servis Unit</option>
+    <option>Transportasi</option>
+    <option>Lainnya</option>
+   </select>
   </div>
-  <div class="field"><label>Nominal (Rp)</label><input type="number" id="txAmount" placeholder="10000"></div>
+  <div class="field"><label>Keterangan</label><input id="txNote" placeholder="Keterangan transaksi"></div>
+  <div class="field"><label>Nominal (Rp)</label><input id="txAmount" type="number" min="1" placeholder="Nominal"></div>
   <button class="btn primary" onclick="addTransaction()">Simpan transaksi</button>
  </div>
 
  <div class="card">
-  <h3>Riwayat transaksi</h3>
-  <div class="field"><input id="searchTx" placeholder="Cari transaksi..." oninput="renderTransactions()"></div>
-  <div id="txTable" class="tablewrap"></div>
+  <h2>Riwayat transaksi</h2>
+  <div id="transactions"></div>
  </div>
 </section>
 
 <section id="inventory" class="section">
- <h2>Inventory Control</h2>
- <p class="muted">Tracking modal setiap unit secara terpisah.</p>
+ <div class="heading"><h1>Inventory Control</h1></div>
+
  <div class="grid">
-  <div class="card"><div class="label">Unit aktif</div><div class="metric" id="unitCount">0</div></div>
-  <div class="card"><div class="label">Total modal stok</div><div class="metric gold sensitive" id="inventoryTotal">Rp0</div></div>
- </div>
-
- <div class="card">
-  <h3>Register unit baru</h3>
-  <div class="field"><label>Model</label><input id="unitModel" placeholder="iPhone 11 Pro"></div>
-  <div class="field"><label>Storage</label><select id="unitStorage"><option>64GB</option><option>128GB</option><option>256GB</option><option>512GB</option><option>1TB</option></select></div>
-  <div class="field"><label>Kondisi / minus</label><input id="unitCondition" placeholder="Normal, Face ID off, dll"></div>
-  <div class="field"><label>Supplier</label><input id="unitSupplier" placeholder="Sumber pembelian"></div>
-  <div class="field"><label>Harga beli</label><input type="number" id="unitBuy"></div>
-  <div class="field"><label>Biaya servis</label><input type="number" id="unitRepair" value="0"></div>
-  <div class="field"><label>Biaya tambahan</label><input type="number" id="unitOther" value="0"></div>
-  <button class="btn primary" onclick="addUnit()">Simpan unit</button>
- </div>
- <div class="card"><h3>Daftar inventory</h3><div id="unitTable" class="tablewrap"></div></div>
-</section>
-
-<section id="calculator" class="section">
- <h2>Profit Calculator</h2>
- <p class="muted">Tentukan harga jual berdasarkan target keuntungan.</p>
- <div class="card">
-  <h3>Kalkulasi harga pasar</h3>
-  <div class="field"><label>Harga beli</label><input type="number" id="calcBuy" oninput="calculate()"></div>
-  <div class="field"><label>Biaya servis</label><input type="number" id="calcRepair" value="0" oninput="calculate()"></div>
-  <div class="field"><label>Sparepart / biaya lain</label><input type="number" id="calcOther" value="0" oninput="calculate()"></div>
-  <div class="field"><label>Biaya penjualan</label><input type="number" id="calcSellCost" value="0" oninput="calculate()"></div>
-  <div class="field"><label>Target profit minimum</label><input type="number" id="calcTarget" value="400000" oninput="calculate()"></div>
-  <div class="card">
-   <div class="label">Total modal unit</div><div class="metric sensitive" id="calcCost">Rp0</div>
-   <div class="label">Harga jual minimum</div><div class="metric green sensitive" id="calcPrice">Rp0</div>
-   <div class="label">Target keuntungan</div><div class="metric gold sensitive" id="calcProfit">Rp0</div>
+  <div class="home-metric">
+   <div class="metric-label">Unit aktif</div>
+   <div class="metric" id="invCount">0</div>
   </div>
-  <div class="notice">Harga minimum = modal unit + biaya penjualan + target profit.</div>
+  <div class="home-metric">
+   <div class="metric-label">Modal tertahan</div>
+   <div class="metric gold sensitive" id="invCapital">Rp0</div>
+  </div>
  </div>
 
  <div class="card">
-  <h3>Catat penjualan</h3>
-  <div class="field"><label>Pilih unit</label><select id="sellUnit"></select></div>
-  <div class="field"><label>Harga jual aktual</label><input type="number" id="sellPrice"></div>
-  <div class="field"><label>Tanggal penjualan</label><input type="date" id="sellDate"></div>
-  <button class="btn primary" onclick="sellUnit()">Simpan penjualan</button>
+  <h2>Tambah unit iPhone</h2>
+  <div class="field"><label>Model iPhone</label><input id="unitModel" placeholder="Contoh: iPhone 11 Pro"></div>
+  <div class="field">
+   <label>Storage</label>
+   <select id="unitStorage">
+    <option>64GB</option><option>128GB</option><option>256GB</option>
+    <option>512GB</option><option>1TB</option>
+   </select>
+  </div>
+  <div class="field"><label>Warna / kondisi</label><input id="unitCondition" placeholder="Contoh: Midnight Green · Normal"></div>
+  <div class="field"><label>Supplier / sumber</label><input id="unitSupplier" placeholder="Sumber unit"></div>
+  <div class="field"><label>Harga beli (Rp)</label><input id="buyPrice" type="number" min="0" oninput="calculateUnit()"></div>
+  <div class="field"><label>Biaya repair / sparepart (Rp)</label><input id="repairPrice" type="number" min="0" oninput="calculateUnit()"></div>
+  <div class="field"><label>Biaya tambahan (Rp)</label><input id="otherPrice" type="number" min="0" oninput="calculateUnit()"></div>
+
+  <div class="result">
+   <div class="metric-label">Total modal unit</div>
+   <div class="metric sensitive" id="unitCapital">Rp0</div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+   <div class="metric-label">Minimal harga jual · Target profit Rp400.000</div>
+   <div class="metric green sensitive" id="minimumSell">Rp400.000</div>
+   <small>Modal unit + target profit Rp400.000.</small>
+  </div>
+
+  <div class="field">
+   <label>Status unit</label>
+   <select id="unitStatus"><option>Ready</option><option>Repair</option><option>QC</option></select>
+  </div>
+  <button class="btn primary" onclick="addUnit()">Simpan unit ke inventory</button>
+ </div>
+
+ <div class="card">
+  <h2>Daftar inventory</h2>
+  <div id="inventoryList"></div>
  </div>
 </section>
 
-<section id="weekly" class="section">
- <h2>Weekly Financial Report</h2>
- <p class="muted">Rekap otomatis minggu berjalan.</p>
+<section id="reports" class="section">
+ <div class="heading"><h1>Business Reports</h1><span class="pill">WEEKLY AUTO</span></div>
  <div class="card">
-  <div class="report-date" id="weekPeriod"></div>
-  <div id="weeklyContent"></div>
+  <h2>Laporan mingguan</h2>
+  <small id="weekRange"></small>
+  <div class="grid" style="margin-top:15px">
+   <div><div class="metric-label">Pemasukan</div><div class="metric green sensitive" id="weekIn">Rp0</div></div>
+   <div><div class="metric-label">Pengeluaran</div><div class="metric red sensitive" id="weekOut">Rp0</div></div>
+   <div><div class="metric-label">Profit unit terjual</div><div class="metric green sensitive" id="weekProfit">Rp0</div></div>
+   <div><div class="metric-label">Net cashflow</div><div class="metric sensitive" id="weekNet">Rp0</div></div>
+  </div>
+  <div class="notice" id="weekEvaluation" style="margin-top:14px"></div>
  </div>
  <div class="card">
-  <h3>Evaluasi pengeluaran</h3>
-  <div id="evaluation"></div>
- </div>
- <div class="card">
-  <h3>Rekap kategori</h3>
-  <div id="categoryReport"></div>
+  <h2>Ringkasan bisnis</h2>
+  <div id="businessSummary"></div>
  </div>
 </section>
 
-</main>
+<section id="settings" class="section">
+ <div class="heading"><h1>Settings & Data</h1></div>
+ <div class="card">
+  <h2>Backup data</h2>
+  <p class="muted">Simpan salinan transaksi dan inventory dalam file JSON.</p>
+  <button class="btn primary" onclick="backup()">Download backup</button>
+  <div class="field"><label>Restore backup JSON</label><input id="restoreFile" type="file" accept=".json,application/json"></div>
+  <button class="btn" onclick="restore()">Restore data</button>
+ </div>
+ <div class="card">
+  <h2>Pengelolaan data</h2>
+  <button class="btn danger" onclick="resetData()">Hapus seluruh data aplikasi</button>
+  <p class="muted">Download backup sebelum menghapus data.</p>
+ </div>
+</section>
 </div>
 
 <script>
-const KEY='vcplab_finance_v4';
-let db=JSON.parse(localStorage.getItem(KEY)||'null')||{
- opening:7000000,transactions:[],units:[]
-};
+const KEY="vicecityphone_lab_v4";
+let db;
+try{
+ db=JSON.parse(localStorage.getItem(KEY)||"null");
+}catch(e){db=null}
+if(!db||!Array.isArray(db.transactions)||!Array.isArray(db.units)){
+ db={opening:0,transactions:[],units:[]};
+}
 let hidden=false;
 
-function money(n){return 'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID')}
-function today(){return new Date().toLocaleDateString('en-CA')}
-function makeId(){return 'VC-'+Date.now().toString(36).toUpperCase()}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+const $=id=>document.getElementById(id);
+const num=v=>Math.max(0,Number(v)||0);
+const rupiah=n=>"Rp"+Math.round(n||0).toLocaleString("id-ID");
+const today=()=>new Date().toISOString().slice(0,10);
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(db));
 
-function show(id,button){
- document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
- if(button)button.classList.add('active');
- else document.querySelectorAll('.nav button').forEach(b=>{
-  if(b.getAttribute('onclick')?.includes("'"+id+"'"))b.classList.add('active');
+function go(id,btn){
+ document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else document.querySelectorAll(".nav button").forEach(x=>{
+  if(x.getAttribute("onclick")?.includes("'"+id+"'"))x.classList.add("active");
  });
- renderAll();window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function togglePrivacy(){
+function toggleBalance(){
  hidden=!hidden;
- document.body.classList.toggle('hide-money',hidden);
- document.getElementById('privacyBtn').textContent=hidden?'◎ Show Balance':'◉ Hide Balance';
+ document.body.classList.toggle("hide-money",hidden);
 }
 
-function addTx(type,note,category,scope,amount,date,ref=''){
- db.transactions.push({id:makeId(),type,note,category,scope,amount:Number(amount),date,ref});
+function totalCost(u){
+ return num(u.buy)+num(u.repair)+num(u.other);
 }
-
-function saveOpening(){
- let n=Number(document.getElementById('opening').value);
- if(n<0)return alert('Saldo tidak boleh negatif.');
- db.opening=n;save();alert('Saldo awal disimpan.');
+function activeUnits(){
+ return db.units.filter(u=>u.status!=="Sold");
 }
-
-function addTransaction(){
- let note=document.getElementById('txNote').value.trim();
- let amount=Number(document.getElementById('txAmount').value);
- if(!note||amount<=0)return alert('Isi keterangan dan nominal dengan benar.');
- addTx(document.getElementById('txType').value,note,
- document.getElementById('txCategory').value,
- document.getElementById('txScope').value,amount,
- document.getElementById('txDate').value||today());
- document.getElementById('txNote').value='';
- document.getElementById('txAmount').value='';
- save();alert('Transaksi berhasil dicatat.');
-}
-
-function unitCost(u){return Number(u.buy)+Number(u.repair)+Number(u.other)}
-
-function addUnit(){
- let model=document.getElementById('unitModel').value.trim();
- let buy=Number(document.getElementById('unitBuy').value);
- if(!model||buy<=0)return alert('Isi model dan harga beli.');
- let u={
-  id:makeId(),model,storage:document.getElementById('unitStorage').value,
-  condition:document.getElementById('unitCondition').value,
-  supplier:document.getElementById('unitSupplier').value,
-  buy,repair:Number(document.getElementById('unitRepair').value)||0,
-  other:Number(document.getElementById('unitOther').value)||0,
-  status:'Ready',date:today()
- };
- db.units.push(u);
- addTx('out','Pembelian '+model+' '+u.id,'Pembelian Stok','business',buy,today(),u.id);
- if(u.repair+u.other>0)addTx('out','Biaya awal '+model+' '+u.id,'Servis','business',u.repair+u.other,today(),u.id);
- save();alert('Unit berhasil ditambahkan.');
-}
-
-function calculate(){
- let buy=Number(document.getElementById('calcBuy').value)||0;
- let repair=Number(document.getElementById('calcRepair').value)||0;
- let other=Number(document.getElementById('calcOther').value)||0;
- let extra=Number(document.getElementById('calcSellCost').value)||0;
- let target=Number(document.getElementById('calcTarget').value)||0;
- let cost=buy+repair+other;
- document.getElementById('calcCost').textContent=money(cost);
- document.getElementById('calcPrice').textContent=money(cost+extra+target);
- document.getElementById('calcProfit').textContent=money(target);
-}
-
-function sellUnit(){
- let u=db.units.find(x=>x.id===document.getElementById('sellUnit').value);
- let price=Number(document.getElementById('sellPrice').value);
- if(!u||price<=0)return alert('Pilih unit dan masukkan harga jual.');
- let profit=price-unitCost(u);
- if(profit<400000&&!confirm('Profit di bawah Rp400.000. Tetap lanjut?'))return;
- u.status='Sold';u.soldDate=document.getElementById('sellDate').value||today();
- u.sellPrice=price;u.profit=profit;
- addTx('in','Penjualan '+u.model+' '+u.id,'Penjualan','business',price,u.soldDate,u.id);
- save();alert('Penjualan dicatat. Profit unit: '+money(profit));
-}
-
 function totals(){
- let incoming=db.transactions.filter(t=>t.type==='in').reduce((s,t)=>s+t.amount,0);
- let outgoing=db.transactions.filter(t=>t.type==='out').reduce((s,t)=>s+t.amount,0);
- let stock=db.units.filter(u=>u.status!=='Sold');
- let stockValue=stock.reduce((s,u)=>s+unitCost(u),0);
- let profit=db.units.filter(u=>u.status==='Sold').reduce((s,u)=>s+(u.profit||0),0);
- return {incoming,outgoing,balance:db.opening+incoming-outgoing,stockValue,profit,stock};
+ const ins=db.transactions.filter(t=>t.type==="in").reduce((s,t)=>s+t.amount,0);
+ const outs=db.transactions.filter(t=>t.type==="out").reduce((s,t)=>s+t.amount,0);
+ const stock=activeUnits().reduce((s,u)=>s+totalCost(u),0);
+ const profit=db.units.filter(u=>u.status==="Sold").reduce((s,u)=>s+num(u.profit),0);
+ return {ins,outs,stock,profit,balance:num(db.opening)+ins-outs};
+}
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
 }
 
 function renderDashboard(){
- let t=totals();
- document.getElementById('balance').textContent=money(t.balance);
- document.getElementById('openingText').textContent='Saldo awal: '+money(db.opening);
- document.getElementById('totalIn').textContent=money(t.incoming);
- document.getElementById('totalOut').textContent=money(t.outgoing);
- document.getElementById('stockValue').textContent=money(t.stockValue);
- document.getElementById('profit').textContent=money(t.profit);
- document.getElementById('stockSummary').textContent=
- t.stock.length+' unit aktif · '+db.units.filter(u=>u.status==='Sold').length+' unit terjual';
- document.getElementById('recent').innerHTML=db.transactions.slice().reverse().slice(0,5).map(x=>
- `<p>${x.date} · ${x.note} <b class="sensitive ${x.type==='in'?'green':'red'}">${x.type==='in'?'+':'−'}${money(x.amount)}</b></p>`
- ).join('')||'Belum ada transaksi.';
+ const t=totals();
+ $("dashStock").textContent=rupiah(t.stock);
+ $("dashProfit").textContent=rupiah(t.profit);
+ $("dashBalance").textContent=rupiah(t.balance);
+ $("dashUnits").textContent=activeUnits().length+" unit";
+ $("dashProcess").textContent=db.units.filter(u=>["Repair","QC"].includes(u.status)).length+" unit dalam proses";
+ const recent=db.transactions.slice().reverse().slice(0,5);
+ $("recent").innerHTML=recent.length?recent.map(x=>`
+  <div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)">
+   <div style="min-width:0"><b>${escapeHTML(x.note)}</b><div class="muted" style="font-size:11px">${x.date} · ${escapeHTML(x.category)}</div></div>
+   <b class="${x.type==="in"?"green":"red"} sensitive">${x.type==="in"?"+":"−"}${rupiah(x.amount)}</b>
+  </div>`).join(""):'<div class="empty">Belum ada transaksi.</div>';
 }
 
+function saveOpening(){
+ db.opening=num($("opening").value);
+ saveAll();
+ alert("Saldo awal disimpan.");
+}
+function addTransaction(){
+ const amount=num($("txAmount").value);
+ const note=$("txNote").value.trim();
+ if(!amount||!note)return alert("Isi keterangan dan nominal transaksi.");
+ db.transactions.push({
+  id:Date.now(),date:$("txDate").value||today(),
+  type:$("txType").value,category:$("txCategory").value,note,amount
+ });
+ $("txNote").value="";
+ $("txAmount").value="";
+ saveAll();
+}
+function deleteTransaction(id){
+ if(!confirm("Hapus transaksi ini?"))return;
+ db.transactions=db.transactions.filter(t=>t.id!==id);
+ saveAll();
+}
 function renderTransactions(){
- let q=(document.getElementById('searchTx')?.value||'').toLowerCase();
- let rows=db.transactions.slice().reverse().filter(t=>(t.note+' '+t.category).toLowerCase().includes(q));
- document.getElementById('txTable').innerHTML=`<table><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Jenis</th><th>Nominal</th></tr>${
- rows.map(t=>`<tr><td>${t.date}</td><td>${t.note}</td><td>${t.category}<br><small>${t.scope}</small></td><td>${t.type==='in'?'Masuk':'Keluar'}</td><td class="sensitive ${t.type==='in'?'green':'red'}">${t.type==='in'?'+':'−'}${money(t.amount)}</td></tr>`).join('')
- }</table>`;
+ const list=db.transactions.slice().reverse();
+ $("transactions").innerHTML=list.length?list.map(t=>`
+  <div class="row" style="padding:12px 0;border-bottom:1px solid var(--line)">
+   <div><b>${escapeHTML(t.note)}</b><div class="muted" style="font-size:11px">${t.date} · ${escapeHTML(t.category)}</div></div>
+   <div style="text-align:right">
+    <b class="${t.type==="in"?"green":"red"}">${t.type==="in"?"+":"−"}${rupiah(t.amount)}</b><br>
+    <button class="btn danger" style="padding:5px 8px;margin-top:5px" onclick="deleteTransaction(${t.id})">Hapus</button>
+   </div>
+  </div>`).join(""):'<div class="empty">Belum ada transaksi.</div>';
 }
 
+function calculateUnit(){
+ const total=num($("buyPrice").value)+num($("repairPrice").value)+num($("otherPrice").value);
+ $("unitCapital").textContent=rupiah(total);
+ $("minimumSell").textContent=rupiah(total+400000);
+}
+
+function addUnit(){
+ const model=$("unitModel").value.trim();
+ const buy=num($("buyPrice").value);
+ if(!model||!buy)return alert("Isi model dan harga beli unit.");
+ db.units.push({
+  id:"VC-"+Date.now().toString().slice(-7),
+  model,storage:$("unitStorage").value,
+  condition:$("unitCondition").value,
+  supplier:$("unitSupplier").value,
+  buy,repair:num($("repairPrice").value),
+  other:num($("otherPrice").value),
+  status:$("unitStatus").value,
+  boughtAt:today(),sellPrice:0,profit:0
+ });
+ ["unitModel","unitCondition","unitSupplier","buyPrice","repairPrice","otherPrice"].forEach(id=>$(id).value="");
+ calculateUnit();
+ saveAll();
+ alert("Unit berhasil ditambahkan.");
+}
+function updateStatus(id,status){
+ const u=db.units.find(x=>x.id===id);
+ if(!u)return;
+ if(status==="Sold"){
+  renderInventory();
+  return alert("Gunakan tombol Jual untuk mencatat harga jual dan profit.");
+ }
+ u.status=status;
+ saveAll();
+}
+function sellUnit(id){
+ const u=db.units.find(x=>x.id===id);
+ if(!u)return;
+ const value=prompt("Masukkan harga jual aktual (Rp):");
+ if(value===null)return;
+ const price=num(value);
+ if(!price)return alert("Harga jual tidak valid.");
+ const profit=price-totalCost(u);
+ if(!confirm("Konfirmasi penjualan "+u.model+" seharga "+rupiah(price)+"? Profit: "+rupiah(profit)))return;
+ u.status="Sold";
+ u.sellPrice=price;
+ u.profit=profit;
+ u.soldAt=today();
+ db.transactions.push({
+  id:Date.now(),date:today(),type:"in",
+  category:"Penjualan",note:"Penjualan "+u.model+" "+u.id,amount:price
+ });
+ saveAll();
+}
+function deleteUnit(id){
+ if(!confirm("Hapus unit ini dari inventory?"))return;
+ db.units=db.units.filter(u=>u.id!==id);
+ saveAll();
+}
 function renderInventory(){
- let active=db.units.filter(u=>u.status!=='Sold');
- document.getElementById('unitCount').textContent=active.length;
- document.getElementById('inventoryTotal').textContent=money(active.reduce((s,u)=>s+unitCost(u),0));
- document.getElementById('unitTable').innerHTML=`<table><tr><th>ID</th><th>Unit</th><th>Modal</th><th>Target jual</th><th>Status</th></tr>${
- db.units.slice().reverse().map(u=>`<tr><td>${u.id}</td><td>${u.model} ${u.storage}<br><small>${u.condition||''}</small></td><td class="sensitive">${money(unitCost(u))}</td><td class="sensitive">${money(unitCost(u)+400000)}</td><td>${u.status}</td></tr>`).join('')
- }</table>`;
- document.getElementById('sellUnit').innerHTML=active.map(u=>
- `<option value="${u.id}">${u.model} ${u.storage} · ${u.id}</option>`
- ).join('')||'<option value="">Tidak ada unit aktif</option>';
+ const units=db.units.slice().reverse();
+ $("invCount").textContent=activeUnits().length;
+ $("invCapital").textContent=rupiah(activeUnits().reduce((s,u)=>s+totalCost(u),0));
+ $("inventoryList").innerHTML=units.length?`
+ <div class="table-wrap"><table>
+ <thead><tr><th>Unit</th><th>Modal</th><th>Target jual</th><th>Status</th><th>Aksi</th></tr></thead>
+ <tbody>${units.map(u=>`<tr>
+ <td><b>${escapeHTML(u.model)} ${escapeHTML(u.storage)}</b><br><small>${u.id} · ${u.boughtAt}</small><br><small>${escapeHTML(u.condition||"")}</small></td>
+ <td class="sensitive">${rupiah(totalCost(u))}</td>
+ <td class="sensitive">${rupiah(totalCost(u)+400000)}</td>
+ <td>${u.status}</td>
+ <td>${u.status!=="Sold"?`
+  <select onchange="updateStatus('${u.id}',this.value)">
+   <option ${u.status==="Ready"?"selected":""}>Ready</option>
+   <option ${u.status==="Repair"?"selected":""}>Repair</option>
+   <option ${u.status==="QC"?"selected":""}>QC</option>
+  </select>
+  <button class="btn primary" style="margin-top:5px" onclick="sellUnit('${u.id}')">Jual</button>
+ `:"Terjual"}
+ <button class="btn danger" style="margin-top:5px" onclick="deleteUnit('${u.id}')">Hapus</button>
+ </td></tr>`).join("")}</tbody></table></div>`
+ :'<div class="empty">Belum ada unit di inventory.</div>';
 }
 
 function weekStart(){
- let d=new Date();
- d.setHours(12,0,0,0);
- d.setDate(d.getDate()-((d.getDay()+6)%7));
+ const d=new Date();
+ const day=(d.getDay()+6)%7;
+ d.setDate(d.getDate()-day);
+ d.setHours(0,0,0,0);
  return d;
 }
-function dateString(d){return d.toLocaleDateString('en-CA')}
-function renderWeekly(){
- let start=weekStart();
- let end=new Date(start);end.setDate(end.getDate()+6);
- let a=dateString(start),b=dateString(end);
- let tx=db.transactions.filter(t=>t.date>=a&&t.date<=b);
- let ins=tx.filter(t=>t.type==='in').reduce((s,t)=>s+t.amount,0);
- let outs=tx.filter(t=>t.type==='out').reduce((s,t)=>s+t.amount,0);
- let sold=db.units.filter(u=>u.status==='Sold'&&u.soldDate>=a&&u.soldDate<=b);
- let profit=sold.reduce((s,u)=>s+(u.profit||0),0);
- document.getElementById('weekPeriod').textContent='PERIODE '+a+' — '+b;
- document.getElementById('weeklyContent').innerHTML=`
- <div class="grid">
- <div><small>Total pemasukan</small><div class="metric green sensitive">${money(ins)}</div></div>
- <div><small>Total pengeluaran</small><div class="metric red sensitive">${money(outs)}</div></div>
- <div><small>Profit unit terjual</small><div class="metric green sensitive">${money(profit)}</div></div>
- <div><small>Net cash minggu ini</small><div class="metric sensitive">${money(ins-outs)}</div></div>
- </div>
- <p class="muted">${sold.length} unit terjual minggu ini.</p>`;
- let cats={};
- tx.filter(t=>t.type==='out').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);
- let sorted=Object.entries(cats).sort((x,y)=>y[1]-x[1]);
- document.getElementById('evaluation').innerHTML=sorted.length?`
- <div class="notice">Pengeluaran terbesar: <b>${sorted[0][0]}</b> (${money(sorted[0][1])}). Tinjau apakah biaya tersebut diperlukan.</div>`:
- 'Belum ada pengeluaran minggu ini.';
- document.getElementById('categoryReport').innerHTML=sorted.length?sorted.map(([name,value])=>
- `<p><b>${name}</b> <span class="sensitive">${money(value)}</span></p>
- <div class="bar"><span style="width:${value/sorted[0][1]*100}%"></span></div>`
- ).join(''):'Belum ada kategori pengeluaran.';
+function renderReports(){
+ const start=weekStart();
+ const end=new Date(start);
+ end.setDate(end.getDate()+6);
+ const a=start.toISOString().slice(0,10);
+ const b=end.toISOString().slice(0,10);
+ const tx=db.transactions.filter(t=>t.date>=a&&t.date<=b);
+ const ins=tx.filter(t=>t.type==="in").reduce((s,t)=>s+t.amount,0);
+ const outs=tx.filter(t=>t.type==="out").reduce((s,t)=>s+t.amount,0);
+ const sold=db.units.filter(u=>u.status==="Sold"&&u.soldAt>=a&&u.soldAt<=b);
+ const profit=sold.reduce((s,u)=>s+num(u.profit),0);
+ $("weekRange").textContent=a+" sampai "+b+" · Senin–Minggu";
+ $("weekIn").textContent=rupiah(ins);
+ $("weekOut").textContent=rupiah(outs);
+ $("weekProfit").textContent=rupiah(profit);
+ $("weekNet").textContent=rupiah(ins-outs);
+ $("weekEvaluation").textContent=outs>ins?
+ "Pengeluaran minggu ini lebih besar daripada pemasukan. Periksa biaya operasional dan transaksi yang tercatat.":
+ "Cashflow minggu ini positif atau seimbang berdasarkan transaksi yang dicatat.";
+ const t=totals();
+ $("businessSummary").innerHTML=`
+ <p>Jumlah unit aktif: <b>${activeUnits().length}</b></p>
+ <p>Modal stok aktif: <b class="sensitive">${rupiah(t.stock)}</b></p>
+ <p>Profit terealisasi sepanjang data: <b class="sensitive">${rupiah(t.profit)}</b></p>
+ <p>Saldo berjalan: <b class="sensitive">${rupiah(t.balance)}</b></p>`;
 }
 
+function backup(){
+ const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="ViceCityPhone-backup.json";
+ a.click();
+ URL.revokeObjectURL(a.href);
+}
+function restore(){
+ const file=$("restoreFile").files[0];
+ if(!file)return alert("Pilih file backup JSON.");
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data.transactions)||!Array.isArray(data.units))throw Error();
+   db=data;
+   saveAll();
+   alert("Backup berhasil dipulihkan.");
+  }catch(e){alert("File backup tidak valid.");}
+ };
+ reader.readAsText(file);
+}
+function resetData(){
+ if(!confirm("Yakin hapus semua data aplikasi?"))return;
+ if(!confirm("Konfirmasi sekali lagi. Data tidak bisa dikembalikan."))return;
+ db={opening:0,transactions:[],units:[]};
+ saveAll();
+}
+function saveAll(){
+ persist();
+ renderAll();
+}
+function persist(){
+ localStorage.setItem(KEY,JSON.stringify(db));
+}
 function renderAll(){
- renderDashboard();renderTransactions();renderInventory();calculate();renderWeekly();
- if(hidden)document.body.classList.add('hide-money');
+ $("opening").value=db.opening;
+ renderDashboard();
+ renderTransactions();
+ renderInventory();
+ renderReports();
+ if(hidden)document.body.classList.add("hide-money");
 }
-
-document.getElementById('txDate').value=today();
-document.getElementById('sellDate').value=today();
-document.getElementById('opening').value=db.opening;
+$("txDate").value=today();
 renderAll();
 </script>
 </body>
