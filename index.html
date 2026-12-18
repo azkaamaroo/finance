@@ -1,375 +1,470 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0d0b13">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a10">
 <title>ViceCityPhone LAB</title>
 <style>
-:root{color-scheme:dark;--bg:#0d0b13;--panel:#191622;--line:#342d43;--muted:#a69eb5;--purple:#b995ff;--green:#69d6a5}
+:root{
+ --bg:#0b0a10;
+ --surface:#12111a;
+ --card:#171520;
+ --card2:#1d1a28;
+ --line:#292536;
+ --purple:#a879ff;
+ --purple2:#8050ce;
+ --text:#f5f1fc;
+ --muted:#918a9f;
+ --green:#61d6a1;
+ --red:#ff7185;
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38244e,transparent 38%),var(--bg);color:#f7f3ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ font-size:14px;
+}
 button,input,select{font:inherit}
-button{border:0;border-radius:11px;padding:12px 15px;background:#8955d8;color:white;font-weight:700}
-button:disabled{opacity:.5}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid var(--line);border-radius:10px;background:#100e17;color:white}
-.wrap{max-width:1000px;margin:auto;padding:20px 15px 100px}
-.card{background:linear-gradient(145deg,#211c2d,#191622);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}
-.brand{font-size:22px;font-weight:900}
-.brand span{color:var(--purple)}
-.brand small{display:block;font-size:9px;letter-spacing:5px;color:#c9bfd8}
-.muted{color:var(--muted);font-size:12px}
-.ticker{color:var(--purple);letter-spacing:4px;font-size:10px;padding:12px 0;border-block:1px solid var(--line);margin:18px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.metric{font-size:21px;font-weight:850;margin-top:8px;overflow-wrap:anywhere}
-.label{font-size:11px;color:var(--muted)}
-.nav{display:flex;gap:6px;overflow:auto;margin:18px 0;position:sticky;top:0;background:#0d0b13;padding:8px 0;z-index:3}
-.nav button{background:#211c2d;color:#b9b0c9;font-size:11px;white-space:nowrap}
-.nav button.active{background:#8955d8;color:white}
-.section{display:none}
-.section.active{display:block}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.item{border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:8px}
-.field{font-size:11px;color:var(--muted)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
-.full{grid-column:1/-1}
-.center{min-height:100svh;display:grid;place-items:center;padding:18px}
-.auth{width:min(420px,100%)}
+button{cursor:pointer}
 .hidden{display:none!important}
-.green{color:var(--green)}
-.red{color:#ff8192}
-.pill{font-size:10px;color:var(--purple)}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--purple)}
+.app{min-height:100vh}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+ width:235px;position:fixed;inset:0 auto 0 0;
+ background:#100f16;border-right:1px solid var(--line);
+ padding:30px 18px;display:flex;flex-direction:column;z-index:5
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:-.7px}
+.logo span{color:var(--purple)}
+.logo small{display:block;font-size:9px;letter-spacing:5px;color:var(--muted);margin-top:5px}
+.side-label{font-size:9px;letter-spacing:2px;color:#625c6e;margin:42px 10px 12px}
+.nav{display:grid;gap:7px}
+.nav button{
+ border:0;background:transparent;color:var(--muted);
+ text-align:left;padding:13px 14px;border-radius:10px;
+ font-size:12px;font-weight:650;display:flex;gap:12px;align-items:center
+}
+.nav button.active{background:#292137;color:#d8c4ff}
+.nav button:hover{background:#201b2b}
+.side-bottom{margin-top:auto;border-top:1px solid var(--line);padding-top:18px}
+.side-bottom p{font-size:10px;color:var(--muted);line-height:1.7}
+.main{margin-left:235px;width:calc(100% - 235px);padding:32px 42px 60px;max-width:1600px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.breadcrumb{font-size:11px;color:var(--muted)}
+.topright{display:flex;align-items:center;gap:12px}
+.owner{border:1px solid var(--line);padding:9px 12px;border-radius:10px;font-size:10px;color:#c9bedb}
+.avatar{width:30px;height:30px;border-radius:9px;background:#392752;display:grid;place-items:center;color:#d9c4ff;font-weight:800}
+.page{display:none}
+.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:25px;gap:15px}
+.eyebrow{font-size:9px;letter-spacing:2px;color:var(--purple);font-weight:800}
+h1{font-size:27px;letter-spacing:-1px;margin:8px 0 5px}
+.sub{color:var(--muted);font-size:12px}
+.btn{
+ border:1px solid var(--line);background:var(--card2);color:var(--text);
+ padding:11px 15px;border-radius:9px;font-size:11px;font-weight:700
+}
+.btn.primary{background:var(--purple2);border-color:var(--purple2);color:white}
+.btn:hover{filter:brightness(1.15)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}
+.metric{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;padding:19px;min-width:0
+}
+.metric-top{display:flex;justify-content:space-between;align-items:center}
+.metric-label{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:750}
+.metric-icon{width:29px;height:29px;border-radius:9px;background:#2a2039;color:var(--purple);display:grid;place-items:center}
+.metric-value{font-size:clamp(17px,2vw,24px);font-weight:850;letter-spacing:-.8px;margin:20px 0 7px;overflow-wrap:anywhere}
+.metric-foot{font-size:10px;color:var(--muted)}
+.green{color:var(--green)!important}
+.red{color:var(--red)!important}
+.content-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel h3{font-size:13px;margin:0}
+.panel-head span{font-size:10px;color:var(--muted)}
+.ticker{border:1px solid var(--line);background:#12101a;color:#aa8be1;padding:11px 14px;border-radius:9px;font-size:9px;letter-spacing:3px;margin-bottom:25px}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:11px}
+.activity{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);gap:10px}
+.activity:last-child{border:0}
+.activity b{font-size:11px}
+.activity small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.activity strong{font-size:11px;white-space:nowrap}
+.stock-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.unit{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:16px;min-width:0
+}
+.unit-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.unit-name{font-size:14px;font-weight:800}
+.unit-code{font-size:9px;color:var(--muted);margin-top:5px}
+.status{font-size:9px;border-radius:30px;padding:5px 8px;background:#292137;color:#d2baff;white-space:nowrap}
+.unit-data{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.unit-data small{font-size:9px;color:var(--muted);display:block;margin-bottom:5px}
+.unit-data b{font-size:12px}
+.unit-actions{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:8px}
+.unit-actions button{flex:1}
+.form-panel{max-width:850px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field label{display:block;font-size:10px;color:#bcb4c9;margin-bottom:7px}
+.field input,.field select{
+ width:100%;background:#100f16;border:1px solid var(--line);
+ color:white;padding:12px;border-radius:9px;font-size:12px;min-width:0
+}
+.field input:focus,.field select:focus{border-color:var(--purple);outline:none}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:700;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);font-size:11px}
+td small{display:block;color:var(--muted);margin-top:5px}
+.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.report-card{background:var(--card);border:1px solid var(--line);padding:20px;border-radius:13px}
+.report-card small{font-size:10px;color:var(--muted)}
+.report-card strong{display:block;font-size:22px;margin-top:12px}
+.mobile-head,.bottom-nav{display:none}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth{width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:17px;padding:28px}
+.auth input{width:100%;background:#100f16;border:1px solid var(--line);padding:14px;border-radius:9px;color:white;margin:12px 0}
+.auth button{width:100%}
+@media(max-width:900px){
+ .sidebar{width:190px}
+ .main{margin-left:190px;width:calc(100% - 190px);padding:27px 22px}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .content-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+ .sidebar{display:none}
+ .main{margin:0;width:100%;padding:19px 15px calc(100px + env(safe-area-inset-bottom))}
+ .topbar{margin-bottom:25px}
+ .owner{display:none}
+ .mobile-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+ .mobile-head .logo{font-size:18px}
+ .heading{align-items:flex-start}
+ h1{font-size:25px}
+ .metrics{gap:9px}
+ .metric{padding:14px;border-radius:12px}
+ .metric-value{font-size:18px;margin:15px 0 6px}
+ .metric-label{font-size:8px;letter-spacing:.7px}
+ .ticker{margin-bottom:20px}
+ .stock-list{grid-template-columns:1fr}
+ .panel{padding:15px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .bottom-nav{
+  display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;
+  background:rgba(17,15,24,.96);backdrop-filter:blur(18px);
+  border-top:1px solid var(--line);
+  padding:9px 5px calc(9px + env(safe-area-inset-bottom));
+  justify-content:space-around
+ }
+ .bottom-nav button{
+  border:0;background:transparent;color:var(--muted);
+  font-size:9px;display:grid;justify-items:center;gap:5px;padding:5px 9px
+ }
+ .bottom-nav button.active{color:#c8a9ff}
+ .bottom-nav b{font-size:17px}
+ .report-grid{gap:9px}
+ .report-card{padding:15px}
+ .report-card strong{font-size:18px}
+}
 </style>
 </head>
 <body>
 
-<div id="gate" class="center">
- <div class="card auth">
-  <div class="brand"><span>ViceCityPhone</span><small>LAB / OWNER ACCESS</small></div>
-  <div class="ticker">THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦</div>
+<div id="gate">
+ <div class="auth">
+  <div class="logo"><span style="color:var(--purple)">ViceCityPhone</span><small>LAB / OWNER ACCESS</small></div>
+  <div class="ticker" style="margin-top:22px">THE WORLD IS YOURS</div>
   <h2 id="gateTitle">Buat Custom PIN</h2>
-  <p class="muted" id="gateDesc">Buat PIN 6 digit. Jangan kirim PIN ke siapa pun.</p>
-  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="PIN 6 digit">
-  <button id="pinBtn" style="width:100%">Lanjutkan</button>
-  <p id="pinMsg" class="muted"></p>
-  <p class="muted">PIN ini hanya mengunci aplikasi di browser/perangkat ini. Data tersimpan lokal, bukan cloud Supabase.</p>
+  <p class="sub" id="gateDesc">Buat PIN 6 digit untuk mengunci aplikasi.</p>
+  <input id="pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••••">
+  <button class="btn primary" id="pinBtn">Lanjutkan</button>
+  <p id="pinMsg" class="sub"></p>
  </div>
 </div>
 
-<div id="app" class="hidden">
- <main class="wrap">
-  <header class="row">
-   <div class="brand"><span>ViceCityPhone</span><small>LAB / BUSINESS CONTROL</small></div>
-   <button id="lock">Kunci</button>
+<div id="app" class="app hidden">
+<div class="layout">
+ <aside class="sidebar">
+  <div class="logo"><span>ViceCityPhone</span><small>LAB / BUSINESS SYSTEM</small></div>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="nav">
+   <button class="active" data-page="home">◫ &nbsp; Dashboard</button>
+   <button data-page="inventory">▣ &nbsp; Inventory</button>
+   <button data-page="finance">↕ &nbsp; Cashflow</button>
+   <button data-page="reports">▤ &nbsp; Reports</button>
+  </nav>
+  <div class="side-label">PREFERENCES</div>
+  <nav class="nav">
+   <button data-page="settings">⚙ &nbsp; Settings</button>
+  </nav>
+  <div class="side-bottom">
+   <div class="logo" style="font-size:13px">VCP <span>LAB</span></div>
+   <p>Private business management system.<br>Version 1.0</p>
+  </div>
+ </aside>
+
+ <main class="main">
+  <div class="mobile-head">
+   <div class="logo"><span>ViceCityPhone</span><small>LAB / BUSINESS SYSTEM</small></div>
+   <button class="btn" onclick="lockApp()">Lock</button>
+  </div>
+  <header class="topbar">
+   <div class="breadcrumb">Workspace / <span id="crumb">Dashboard</span></div>
+   <div class="topright">
+    <span class="owner">● OWNER ACCESS</span>
+    <div class="avatar">V</div>
+   </div>
   </header>
-  <div class="ticker">THE WORLD IS YOURS ✦ PRIVATE BUSINESS SYSTEM ✦</div>
+  <div class="ticker">THE WORLD IS YOURS &nbsp; ✦ &nbsp; PRIVATE BUSINESS SYSTEM &nbsp; ✦ &nbsp; VICECITYPHONE LAB</div>
 
-  <section id="home" class="section active">
-   <p class="muted">BUSINESS OVERVIEW</p>
-   <h1>Dashboard</h1>
-   <div class="grid">
-    <div class="card"><div class="label">MODAL STOK AKTIF</div><div class="metric" id="stock">Rp0</div></div>
-    <div class="card"><div class="label">PROFIT TEREALISASI</div><div class="metric green" id="profit">Rp0</div></div>
-    <div class="card"><div class="label">CASHFLOW BERSIH</div><div class="metric" id="cash">Rp0</div></div>
-    <div class="card"><div class="label">UNIT AKTIF</div><div class="metric" id="count">0</div></div>
+  <section class="page active" id="home">
+   <div class="heading">
+    <div><div class="eyebrow">OVERVIEW</div><h1>Dashboard</h1><div class="sub">Ringkasan performa bisnis kamu.</div></div>
    </div>
-   <div class="card"><h3>Aktivitas terbaru</h3><div id="recent" class="muted">Belum ada transaksi.</div></div>
+   <div class="metrics">
+    <div class="metric"><div class="metric-top"><span class="metric-label">MODAL STOK AKTIF</span><span class="metric-icon">▣</span></div><div class="metric-value" id="stock">Rp0</div><div class="metric-foot">Nilai modal inventory</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">PROFIT TEREALISASI</span><span class="metric-icon">↗</span></div><div class="metric-value green" id="profit">Rp0</div><div class="metric-foot">Dari unit terjual</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">CASHFLOW BERSIH</span><span class="metric-icon">⇄</span></div><div class="metric-value" id="cash">Rp0</div><div class="metric-foot">Pemasukan dikurangi pengeluaran</div></div>
+    <div class="metric"><div class="metric-top"><span class="metric-label">UNIT AKTIF</span><span class="metric-icon">▤</span></div><div class="metric-value" id="count">0</div><div class="metric-foot">Unit belum terjual</div></div>
+   </div>
+   <div class="content-grid">
+    <div class="panel">
+     <div class="panel-head"><h3>Transaksi terbaru</h3><span>RECENT ACTIVITY</span></div>
+     <div id="recent" class="empty">Belum ada transaksi.</div>
+    </div>
+    <div class="panel">
+     <div class="panel-head"><h3>Inventory overview</h3><span>ACTIVE STOCK</span></div>
+     <div class="activity"><span class="sub">Total unit aktif</span><b id="overviewCount">0 unit</b></div>
+     <div class="activity"><span class="sub">Total modal stok</span><b id="overviewStock">Rp0</b></div>
+     <div class="activity"><span class="sub">Unit terjual</span><b id="soldCount">0 unit</b></div>
+    </div>
+   </div>
   </section>
 
-  <section id="inventory" class="section">
-   <h1>Inventory</h1>
-   <div class="card">
-    <h3>Tambah unit</h3>
-    <form id="unitForm" class="formgrid">
-     <div class="field">Kode unit<input name="code" required placeholder="VCP-001"></div>
-     <div class="field">Model<input name="model" required placeholder="iPhone 11"></div>
-     <div class="field">Storage<input name="storage" placeholder="128GB"></div>
-     <div class="field">Harga beli<input name="buy" type="number" min="0" required></div>
-     <div class="field">Biaya repair<input name="repair" type="number" value="0"></div>
-     <div class="field">Biaya lain<input name="other" type="number" value="0"></div>
-     <div class="field">Target profit<input name="target" type="number" value="400000"></div>
-     <div class="field">Status
-      <select name="status">
-       <option>Ready</option><option>Repair</option><option>QC</option><option>Purchased</option>
-      </select>
+  <section class="page" id="inventory">
+   <div class="heading">
+    <div><div class="eyebrow">STOCK MANAGEMENT</div><h1>Inventory</h1><div class="sub">Kelola unit iPhone dan biaya modal.</div></div>
+    <button class="btn primary" onclick="showForm()">+ Tambah unit</button>
+   </div>
+   <div id="unitFormBox" class="panel form-panel hidden" style="margin-bottom:18px">
+    <div class="panel-head"><h3>Tambah inventory baru</h3><span>NEW UNIT</span></div>
+    <form id="unitForm">
+     <div class="form-grid">
+      <div class="field"><label>Kode unit</label><input name="code" placeholder="VCP-001" required></div>
+      <div class="field"><label>Model iPhone</label><input name="model" placeholder="iPhone 11 Pro" required></div>
+      <div class="field"><label>Storage</label><input name="storage" placeholder="128GB"></div>
+      <div class="field"><label>Harga beli (Rp)</label><input name="buy" type="number" min="0" required></div>
+      <div class="field"><label>Biaya repair (Rp)</label><input name="repair" type="number" min="0" value="0"></div>
+      <div class="field"><label>Biaya lainnya (Rp)</label><input name="other" type="number" min="0" value="0"></div>
+      <div class="field"><label>Target profit (Rp)</label><input name="target" type="number" value="400000"></div>
+      <div class="field"><label>Status unit</label><select name="status"><option>Purchased</option><option>Repair</option><option>QC</option><option>Ready</option></select></div>
+      <div class="field full"><label>Catatan / Supplier</label><input name="note" placeholder="Catatan kondisi unit, supplier, dll."></div>
      </div>
-     <div class="field full">Catatan<input name="note"></div>
-     <div class="full"><button>Simpan unit</button></div>
+     <div class="form-actions"><button type="button" class="btn" onclick="hideForm()">Batal</button><button class="btn primary">Simpan unit</button></div>
     </form>
    </div>
-   <div id="units"></div>
+   <div class="panel">
+    <div class="panel-head"><h3>Daftar unit</h3><span id="unitTotal">0 UNIT</span></div>
+    <div id="units" class="stock-list"></div>
+   </div>
   </section>
 
-  <section id="finance" class="section">
-   <h1>Finance</h1>
-   <div class="card">
-    <h3>Catat transaksi</h3>
+  <section class="page" id="finance">
+   <div class="heading"><div><div class="eyebrow">MONEY MANAGEMENT</div><h1>Cashflow</h1><div class="sub">Catat semua uang masuk dan keluar.</div></div></div>
+   <div class="panel form-panel" style="margin-bottom:18px">
+    <div class="panel-head"><h3>Tambah transaksi</h3><span>NEW TRANSACTION</span></div>
     <form id="cashForm">
-     <div class="field">Jenis
-      <select name="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select>
+     <div class="form-grid">
+      <div class="field"><label>Jenis transaksi</label><select name="type"><option value="income">Pemasukan</option><option value="expense">Pengeluaran</option></select></div>
+      <div class="field"><label>Kategori</label><input name="category" placeholder="Penjualan / Operasional" required></div>
+      <div class="field"><label>Nominal (Rp)</label><input name="amount" type="number" min="1" required></div>
+      <div class="field"><label>Tanggal</label><input name="date" type="date" required></div>
+      <div class="field full"><label>Catatan</label><input name="note" placeholder="Keterangan transaksi"></div>
      </div>
-     <div class="field">Kategori<input name="category" required placeholder="Penjualan / Operasional"></div>
-     <div class="field">Nominal<input name="amount" type="number" min="1" required></div>
-     <div class="field">Tanggal<input name="date" type="date" required></div>
-     <div class="field">Catatan<input name="note"></div>
-     <button>Simpan transaksi</button>
+     <div class="form-actions"><button class="btn primary">Simpan transaksi</button></div>
     </form>
    </div>
-   <div id="transactions"></div>
-  </section>
-
-  <section id="reports" class="section">
-   <h1>Reports</h1>
-   <div class="grid">
-    <div class="card"><div class="label">PEMASUKAN</div><div id="income" class="metric">Rp0</div></div>
-    <div class="card"><div class="label">PENGELUARAN</div><div id="expense" class="metric">Rp0</div></div>
-    <div class="card"><div class="label">PROFIT UNIT</div><div id="realized" class="metric green">Rp0</div></div>
-    <div class="card"><div class="label">NET CASHFLOW</div><div id="net" class="metric">Rp0</div></div>
+   <div class="panel">
+    <div class="panel-head"><h3>Riwayat transaksi</h3><span>TRANSACTION HISTORY</span></div>
+    <div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>KATEGORI</th><th>CATATAN</th><th>JUMLAH</th></tr></thead><tbody id="transactions"></tbody></table></div>
    </div>
   </section>
 
-  <section id="settings" class="section">
-   <h1>Settings</h1>
-   <div class="card">
-    <h3>Keamanan</h3>
-    <button id="change">Ganti PIN</button>
-    <button id="backup">Backup JSON</button>
-    <p class="muted">Data tersimpan di browser ini. Backup secara berkala. PIN lokal bukan pengamanan server.</p>
+  <section class="page" id="reports">
+   <div class="heading"><div><div class="eyebrow">BUSINESS ANALYTICS</div><h1>Reports</h1><div class="sub">Ringkasan keuangan bisnis.</div></div></div>
+   <div class="report-grid">
+    <div class="report-card"><small>TOTAL PEMASUKAN</small><strong id="income">Rp0</strong></div>
+    <div class="report-card"><small>TOTAL PENGELUARAN</small><strong id="expense">Rp0</strong></div>
+    <div class="report-card"><small>PROFIT UNIT TERJUAL</small><strong class="green" id="realized">Rp0</strong></div>
+    <div class="report-card"><small>NET CASHFLOW</small><strong id="net">Rp0</strong></div>
+   </div>
+   <div class="panel" style="margin-top:15px">
+    <div class="panel-head"><h3>Performa bisnis</h3><span>ALL TIME</span></div>
+    <div class="activity"><span class="sub">Jumlah unit terjual</span><b id="reportSold">0</b></div>
+    <div class="activity"><span class="sub">Jumlah inventory aktif</span><b id="reportActive">0</b></div>
+    <div class="activity"><span class="sub">Rata-rata profit per unit</span><b id="averageProfit">Rp0</b></div>
+   </div>
+  </section>
+
+  <section class="page" id="settings">
+   <div class="heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><div class="sub">Pengaturan dan keamanan aplikasi.</div></div></div>
+   <div class="panel form-panel">
+    <div class="panel-head"><h3>Security</h3><span>OWNER ACCESS</span></div>
+    <div class="activity"><span>Custom PIN</span><button class="btn" onclick="changePin()">Ganti PIN</button></div>
+    <div class="activity"><span>Lock application</span><button class="btn" onclick="lockApp()">Kunci aplikasi</button></div>
+    <div class="activity"><span>Backup data</span><button class="btn primary" onclick="backup()">Export JSON</button></div>
+    <p class="sub" style="line-height:1.8;margin-top:20px">Data versi ini tersimpan secara lokal di browser perangkat. Backup secara berkala. PIN lokal bukan sistem keamanan server dan belum ada sinkronisasi cloud.</p>
    </div>
   </section>
  </main>
+</div>
 
- <nav class="nav">
-  <button class="active" data-tab="home">⌂ Home</button>
-  <button data-tab="inventory">▣ Inventory</button>
-  <button data-tab="finance">↕ Finance</button>
-  <button data-tab="reports">▥ Reports</button>
-  <button data-tab="settings">⚙ Settings</button>
- </nav>
+<nav class="bottom-nav" id="bottomNav">
+ <button class="active" data-page="home"><b>⌂</b>Home</button>
+ <button data-page="inventory"><b>▣</b>Stock</button>
+ <button data-page="finance"><b>↕</b>Cashflow</button>
+ <button data-page="reports"><b>▤</b>Reports</button>
+ <button data-page="settings"><b>⚙</b>Settings</button>
+</nav>
 </div>
 
 <script>
-const DB='vcpl_data_v1',PH='vcpl_pin_hash',PS='vcpl_pin_salt';
+const $=id=>document.getElementById(id);
+const DB='vcp_lab_data_v2',PH='vcp_lab_pin',PS='vcp_lab_salt';
 let data={units:[],tx:[]},mode='create',stage=1,first='';
 
-const $=x=>document.getElementById(x);
 const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(+n||0);
 const today=()=>new Date().toLocaleDateString('en-CA');
 
 async function hash(p,s){
  const input=s+':'+p;
- if(globalThis.crypto?.subtle&&globalThis.TextEncoder){
-  const b=await globalThis.crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
+ if(crypto?.subtle){
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(input));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
  }
- let h1=2166136261,h2=0x9e3779b9;
- for(let i=0;i<input.length;i++){
-  let c=input.charCodeAt(i);
-  h1=Math.imul(h1^c,16777619);
-  h2=Math.imul(h2+c,2246822519);
-  h2^=h2>>>13;
- }
- return (h1>>>0).toString(16).padStart(8,'0')+(h2>>>0).toString(16).padStart(8,'0');
+ let h=2166136261;
+ for(let i=0;i<input.length;i++)h=Math.imul(h^input.charCodeAt(i),16777619);
+ return (h>>>0).toString(16);
 }
-
 function gate(){
- $('app').classList.add('hidden');
- $('gate').classList.remove('hidden');
- $('pin').value='';
- mode=localStorage.getItem(PH)?'verify':'create';
- stage=1;
- $('gateTitle').textContent=mode==='create'?'Buat Custom PIN':'Masukkan Custom PIN';
- $('gateDesc').textContent=mode==='create'?'Buat PIN 6 digit.':'Masukkan PIN untuk membuka aplikasi.';
- $('pinMsg').textContent='';
+ $('app').classList.add('hidden');$('gate').classList.remove('hidden');
+ mode=localStorage.getItem(PH)?'verify':'create';stage=1;
+ $('pin').value='';$('pinMsg').textContent='';
+ $('gateTitle').textContent=mode==='create'?'Buat Custom PIN':'Masukkan PIN';
+ $('gateDesc').textContent=mode==='create'?'Buat PIN 6 digit untuk mengunci aplikasi.':'Masukkan PIN untuk membuka aplikasi.';
 }
-
 async function pinSubmit(){
- const btn=$('pinBtn');
- btn.disabled=true;
- try{
-  let p=$('pin').value.trim();
-
-  if(!/^\d{6}$/.test(p)){
-   $('pinMsg').textContent='PIN harus tepat 6 angka.';
-   return;
+ const p=$('pin').value.trim();
+ if(!/^\d{6}$/.test(p)){ $('pinMsg').textContent='PIN harus tepat 6 angka.';return; }
+ if(mode==='verify'){
+  if(await hash(p,localStorage.getItem(PS))!==localStorage.getItem(PH)){
+   $('pinMsg').textContent='PIN salah.';return;
   }
-
-  if(mode==='verify'){
-   if(await hash(p,localStorage.getItem(PS))!==localStorage.getItem(PH)){
-    $('pinMsg').textContent='PIN salah. Coba lagi.';
-    return;
-   }
-   unlock();
-   return;
-  }
-
-  if(stage===1){
-   first=p;
-   stage=2;
-   $('gateTitle').textContent='Konfirmasi PIN';
-   $('gateDesc').textContent='Masukkan ulang 6 angka PIN yang sama.';
-   $('pinMsg').textContent='';
-   $('pin').value='';
-   $('pin').focus();
-   return;
-  }
-
-  if(p!==first){
-   stage=1;
-   first='';
-   $('gateTitle').textContent='Buat Custom PIN';
-   $('gateDesc').textContent='PIN tidak cocok. Buat PIN baru.';
-   $('pinMsg').textContent='Kedua PIN berbeda. Ulangi dari awal.';
-   $('pin').value='';
-   $('pin').focus();
-   return;
-  }
-
-  let s=globalThis.crypto?.randomUUID?.()||
-   ('vc-'+Date.now()+'-'+Math.random().toString(36).slice(2));
-
-  localStorage.setItem(PS,s);
-  localStorage.setItem(PH,await hash(p,s));
-  $('pinMsg').textContent='';
-  unlock();
-
- }catch(err){
-  $('pinMsg').textContent='Gagal menyimpan PIN. Buka aplikasi di Safari biasa, bukan mode privat.';
-  console.error(err);
- }finally{
-  btn.disabled=false;
+  unlock();return;
  }
-}
-
-function unlock(){
- $('gate').classList.add('hidden');
- $('app').classList.remove('hidden');
- render();
-}
-
-$('pinBtn').onclick=pinSubmit;
-$('pin').onkeydown=e=>{if(e.key==='Enter')pinSubmit()};
-$('lock').onclick=gate;
-
-document.querySelectorAll('.nav button').forEach(b=>{
- b.onclick=()=>{
-  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
-  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
- };
-});
-
-function save(){
- localStorage.setItem(DB,JSON.stringify(data));
- render();
-}
-
-function esc(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
-}
-
-function render(){
- let active=data.units.filter(x=>x.status!=='Sold');
- let sold=data.units.filter(x=>x.status==='Sold');
- let stock=active.reduce((s,x)=>s+x.buy+x.repair+x.other,0);
- let profit=sold.reduce((s,x)=>s+x.sale-x.buy-x.repair-x.other,0);
- let inc=data.tx.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
- let out=data.tx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
-
- $('stock').textContent=money(stock);
- $('profit').textContent=money(profit);
- $('cash').textContent=money(inc-out);
- $('count').textContent=active.length;
- $('income').textContent=money(inc);
- $('expense').textContent=money(out);
- $('realized').textContent=money(profit);
- $('net').textContent=money(inc-out);
-
- $('units').innerHTML=data.units.map((x,i)=>`
-  <div class="item">
-   <div class="row"><b>${esc(x.model)} ${esc(x.storage)}</b><span class="pill">${esc(x.status)}</span></div>
-   <p class="muted">${esc(x.code)} · Modal ${money(x.buy+x.repair+x.other)} · Target ${money(x.buy+x.repair+x.other+x.target)}</p>
-   ${x.status!=='Sold'?`<button onclick="sell(${i})">Catat penjualan</button>`:`<span class="green">Terjual ${money(x.sale)}</span>`}
-  </div>
- `).join('')||'<p class="muted">Belum ada unit.</p>';
-
- $('transactions').innerHTML=data.tx.slice().reverse().map(x=>`
-  <div class="item row">
-   <span>${esc(x.category)}<small class="muted" style="display:block">${esc(x.date)} ${esc(x.note)}</small></span>
-   <b class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'−'}${money(x.amount)}</b>
-  </div>
- `).join('')||'<p class="muted">Belum ada transaksi.</p>';
-
- $('recent').innerHTML=data.tx.slice(-5).reverse().map(x=>
-  `<div class="item row">${esc(x.category)} <b>${money(x.amount)}</b></div>`
- ).join('')||'Belum ada transaksi.';
-}
-
-$('unitForm').onsubmit=e=>{
- e.preventDefault();
- let f=Object.fromEntries(new FormData(e.target));
- data.units.push({
-  code:f.code,model:f.model,storage:f.storage,
-  buy:+f.buy,repair:+f.repair,other:+f.other,
-  target:+f.target,status:f.status,note:f.note,sale:0
- });
- save();
- e.target.reset();
- e.target.target.value=400000;
-};
-
-$('cashForm').onsubmit=e=>{
- e.preventDefault();
- let f=Object.fromEntries(new FormData(e.target));
- data.tx.push({
-  type:f.type,category:f.category,amount:+f.amount,
-  date:f.date,note:f.note
- });
- save();
- e.target.reset();
- e.target.date.value=today();
-};
-
-function sell(i){
- let n=Number(prompt('Harga jual (Rupiah):'));
- if(!Number.isFinite(n)||n<=0)return;
- let x=data.units[i];
- x.status='Sold';
- x.sale=n;
- data.tx.push({
-  type:'income',category:'Penjualan unit',
-  amount:n,date:today(),note:x.model+' '+x.storage
- });
- save();
-}
-
-$('change').onclick=async()=>{
- let old=prompt('PIN lama:');
- if(old===null)return;
- if(await hash(old,localStorage.getItem(PS))!==localStorage.getItem(PH)){
-  alert('PIN lama salah');
+ if(stage===1){
+  first=p;stage=2;$('pin').value='';
+  $('gateTitle').textContent='Konfirmasi PIN';
+  $('gateDesc').textContent='Masukkan ulang PIN yang sama.';
   return;
  }
- localStorage.removeItem(PH);
- localStorage.removeItem(PS);
- gate();
+ if(p!==first){
+  first='';stage=1;$('pin').value='';
+  $('gateTitle').textContent='Buat Custom PIN';
+  $('gateDesc').textContent='PIN tidak cocok. Coba lagi.';
+  return;
+ }
+ const salt='vcp-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+ localStorage.setItem(PS,salt);
+ localStorage.setItem(PH,await hash(p,salt));
+ unlock();
+}
+function unlock(){
+ $('gate').classList.add('hidden');$('app').classList.remove('hidden');render();
+}
+function lockApp(){gate()}
+$('pinBtn').onclick=pinSubmit;
+$('pin').onkeydown=e=>{if(e.key==='Enter')pinSubmit()};
+
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{
+ const page=b.dataset.page;
+ document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));
+ document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ $('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);
+});
+
+function showForm(){$('unitFormBox').classList.remove('hidden')}
+function hideForm(){$('unitFormBox').classList.add('hidden')}
+function save(){localStorage.setItem(DB,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+$('unitForm').onsubmit=e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ data.units.push({code:f.code,model:f.model,storage:f.storage,buy:+f.buy,repair:+f.repair,other:+f.other,target:+f.target,status:f.status,note:f.note,sale:0});
+ save();e.target.reset();hideForm();
 };
-
-$('backup').onclick=()=>{
- let a=document.createElement('a');
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- a.href=URL.createObjectURL(blob);
- a.download='vicecityphone-backup.json';
- a.click();
- URL.revokeObjectURL(a.href);
+$('cashForm').onsubmit=e=>{
+ e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ data.tx.push({type:f.type,category:f.category,amount:+f.amount,date:f.date,note:f.note});
+ save();e.target.reset();$('cashForm').date.value=today();
 };
-
-try{
- data=JSON.parse(localStorage.getItem(DB))||data;
-}catch(e){}
-
+function sell(i){
+ const n=Number(prompt('Masukkan harga jual (Rp):'));
+ if(!Number.isFinite(n)||n<=0)return;
+ const x=data.units[i];x.status='Sold';x.sale=n;
+ data.tx.push({type:'income',category:'Penjualan unit',amount:n,date:today(),note:x.model+' '+x.storage});
+ save();
+}
+function render(){
+ const active=data.units.filter(x=>x.status!=='Sold');
+ const sold=data.units.filter(x=>x.status==='Sold');
+ const stock=active.reduce((s,x)=>s+x.buy+x.repair+x.other,0);
+ const profit=sold.reduce((s,x)=>s+x.sale-x.buy-x.repair-x.other,0);
+ const inc=data.tx.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0);
+ const out=data.tx.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);
+ const net=inc-out;
+ $('stock').textContent=money(stock);$('profit').textContent=money(profit);
+ $('cash').textContent=money(net);$('count').textContent=active.length;
+ $('overviewCount').textContent=active.length+' unit';
+ $('overviewStock').textContent=money(stock);$('soldCount').textContent=sold.length+' unit';
+ $('income').textContent=money(inc);$('expense').textContent=money(out);
+ $('realized').textContent=money(profit);$('net').textContent=money(net);
+ $('reportSold').textContent=sold.length+' unit';
+ $('reportActive').textContent=active.length+' unit';
+ $('averageProfit').textContent=money(sold.length?profit/sold.length:0);
+ $('unitTotal').textContent=data.units.length+' UNIT';
+ $('units').innerHTML=data.units.map((x,i)=>`
+  <div class="unit">
+   <div class="unit-top"><div><div class="unit-name">${esc(x.model)} ${esc(x.storage)}</div><div class="unit-code">${esc(x.code)}</div></div><span class="status">${esc(x.status)}</span></div>
+   <div class="unit-data">
+    <div><small>TOTAL MODAL</small><b>${money(x.buy+x.repair+x.other)}</b></div>
+    <div><small>TARGET JUAL</small><b>${money(x.buy+x.repair+x.other+x.target)}</b></div>
+    <div><small>HARGA BELI</small><b>${money(x.buy)}</b></div>
+    <div><small>BIAYA REPAIR</small><b>${money(x.repair)}</b></div>
+   </div>
+   <div class="unit-actions">${x.status!=='Sold'?`<button class="btn primary" onclick="sell(${i})">Catat penjualan</button>`:`<span class="green">Terjual: ${money(x.sale)}</span>`}</div>
+  </div>`).join('')||'<div class="empty" style="grid-column:1/-1">Belum ada inventory. Tambahkan unit pertama kamu.</div>';
+ $('transactions').innerHTML=data.tx.slice().reverse().map(x=>`
+  <tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.note||'-')}</td><td class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'-'} ${money(x.amount)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Belum ada transaksi.</td></tr>';
+ $('recent').innerHTML=data.tx.slice(-6).reverse().map(x=>`
+  <div class="activity"><span><b>${esc(x.category)}</b><small>${esc(x.date)} · ${esc(x.note||'')}</small></span><strong class="${x.type==='income'?'green':'red'}">${x.type==='income'?'+':'-'}${money(x.amount)}</strong></div>`).join('')||'<div class="empty">Belum ada aktivitas.</div>';
+}
+function backup(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vicecityphone-backup.json';a.click();URL.revokeObjectURL(a.href);
+}
+async function changePin(){
+ const old=prompt('Masukkan PIN lama:');if(old===null)return;
+ if(await hash(old,localStorage.getItem(PS))!==localStorage.getItem(PH)){alert('PIN lama salah');return}
+ localStorage.removeItem(PH);localStorage.removeItem(PS);gate();
+}
+try{data=JSON.parse(localStorage.getItem(DB))||data}catch(e){}
 $('cashForm').date.value=today();
 gate();
 </script>
