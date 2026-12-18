@@ -4,665 +4,142 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0911">
-<title>ViceCityPhone | Business System</title>
+<title>ViceCityPhone</title>
 <style>
-:root{--bg:#0b0911;--panel:#15121e;--card:#1d1928;--line:#30283c;--purple:#b48aff;--accent:#8755ce;--text:#f7f3fc;--muted:#9b91a9;--green:#64d5a0;--red:#ff788c;--yellow:#e9c47c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.sidebar{position:fixed;inset:0 auto 0 0;width:225px;background:#100e17;border-right:1px solid var(--line);padding:23px 14px;z-index:10;display:flex;flex-direction:column}
-.brand{font:italic bold 29px "Snell Roundhand","Apple Chancery",cursive;color:#d1b5ff}
-.brand small{display:block;font:700 8px sans-serif;letter-spacing:3px;color:var(--muted);margin-top:5px}
-.nav-title{font-size:9px;color:#766b83;letter-spacing:2px;margin:30px 10px 10px}
-.nav{display:grid;gap:5px}
-.nav button{border:0;background:none;color:var(--muted);text-align:left;padding:12px;border-radius:9px;font-size:11px;font-weight:650}
-.nav button.active,.nav button:hover{background:#2b213a;color:#decaff}
-.side-bottom{margin-top:auto;color:var(--muted);font-size:9px;border-top:1px solid var(--line);padding-top:15px;line-height:1.8}
-.main{margin-left:225px;padding:24px 28px 60px;max-width:1600px}
-.top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-bottom:20px}
-.owner{color:var(--purple);border:1px solid var(--line);padding:8px 12px;border-radius:20px}
-.ticker{overflow:hidden;white-space:nowrap;background:var(--panel);border:1px solid var(--line);padding:11px;margin-bottom:24px;color:var(--purple);letter-spacing:3px;font-size:9px;border-radius:9px}
-.ticker span{display:inline-block;animation:move 24s linear infinite}
-@keyframes move{to{transform:translateX(-50%)}}
-.page{display:none}.page.active{display:block}
-.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:19px}
-.eyebrow{font-size:9px;color:var(--purple);letter-spacing:2px;font-weight:bold}
-h1{font-size:26px;margin:7px 0 4px;letter-spacing:-1px}
-h2{font-size:17px;margin:0}
-h3{font-size:13px;margin:0}
-.sub{font-size:10px;color:var(--muted);line-height:1.7}
-.btn{border:1px solid var(--line);background:#292235;color:white;padding:10px 13px;border-radius:8px;font-size:11px;font-weight:700}
-.btn:hover{border-color:var(--purple)}
-.btn.primary{background:var(--accent);border-color:var(--accent)}
-.btn.danger{color:var(--red)}
-.btn.small{padding:6px 8px;font-size:9px}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}
-.metric-label{font-size:9px;color:var(--muted);letter-spacing:.7px}
-.metric-value{font-size:clamp(17px,2vw,23px);font-weight:850;margin:13px 0 5px;overflow-wrap:anywhere}
-.green{color:var(--green)}.red{color:var(--red)}.purple{color:var(--purple)}.yellow{color:var(--yellow)}
-.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
-.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.panel-head small{font-size:9px;color:var(--muted)}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.toolbar input,.toolbar select{background:#100e17;color:white;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;min-width:0}
-.toolbar input{flex:1}
-.table-wrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th{text-align:left;color:var(--muted);font-size:9px;letter-spacing:1px;padding:12px 8px;border-bottom:1px solid var(--line)}
-td{font-size:11px;padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-td small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
-.badge{display:inline-block;background:#30243e;color:#decaff;padding:5px 8px;border-radius:20px;font-size:9px}
-.badge.green{background:#17352b}.badge.red{background:#3b2028}.badge.yellow{background:#3d3220}
-.empty{text-align:center;padding:25px;color:var(--muted);font-size:11px}
-.field label{display:block;color:#c9c0d2;font-size:10px;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;background:#100e17;color:white;border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:12px;font-size:12px}
-.field textarea{min-height:65px}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--purple)}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-.full{grid-column:1/-1}
-.form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
-.unit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.unit{background:#171420;border:1px solid var(--line);border-radius:11px;padding:13px;min-width:0}
-.unit-details{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0}
-.unit-details small{display:block;color:var(--muted);font-size:9px;margin-bottom:4px}
-.unit-details b{font-size:11px}
-.kanban{display:flex;gap:10px;overflow:auto;padding-bottom:10px}
-.kanban-col{flex:0 0 195px;background:#100e17;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:130px}
-.kanban-col h3{font-size:10px;color:var(--muted);margin-bottom:10px}
-.kanban-card{background:var(--card);border:1px solid var(--line);padding:10px;border-radius:8px;margin-bottom:8px;font-size:10px}
-.report-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.report-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px}
-.report-card small{font-size:9px;color:var(--muted)}
-.report-card strong{display:block;font-size:19px;margin-top:10px;overflow-wrap:anywhere}
-.modal-bg{position:fixed;inset:0;background:#000b;backdrop-filter:blur(7px);z-index:50;display:grid;place-items:center;padding:13px}
-.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:#191522;border:1px solid #55436c;border-radius:15px;padding:19px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.close{border:0;background:none;color:var(--muted);font-size:24px}
-.toast{position:fixed;z-index:100;bottom:20px;right:20px;background:#30243e;border:1px solid #654e83;padding:12px 16px;border-radius:9px;font-size:11px}
-#gate{min-height:100vh;display:grid;place-items:center;padding:15px}
-.auth{width:min(380px,100%);background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:16px}
-.auth input{width:100%;background:#100e17;border:1px solid var(--line);padding:13px;color:white;border-radius:8px;margin:15px 0}
-.mobile-brand,.bottom-nav{display:none}
-@media(max-width:950px){.metrics{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
-@media(max-width:650px){
- .sidebar{display:none}.main{margin:0;padding:14px 12px 90px}
- .mobile-brand{display:block;margin-bottom:17px}
- .top{margin-bottom:15px}.owner{display:none}
- .metric{padding:11px}.metric-value{font-size:17px}
- .heading{align-items:flex-start}h1{font-size:24px}
- .unit-grid{grid-template-columns:1fr}
- .formgrid{grid-template-columns:1fr}.full{grid-column:auto}
- .report-grid{grid-template-columns:repeat(2,1fr)}
- .bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-around;background:#171420ed;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:8px 2px}
- .bottom-nav button{border:0;background:none;color:var(--muted);font-size:9px;padding:5px}
- .bottom-nav button.active{color:var(--purple)}
- .toast{left:12px;right:12px;bottom:80px;text-align:center}
-}
+body{margin:0;background:#0b0911;color:#f5efff;font-family:Arial,sans-serif}
+header{padding:23px;border-bottom:1px solid #30283c}
+.logo{font-size:27px;font-weight:bold;font-style:italic;color:#c49cff}
+small{color:#92889f}
+nav{display:flex;gap:8px;overflow:auto;padding:12px}
+nav button,.btn{background:#211a2c;color:#d8c3ff;border:1px solid #40334f;padding:11px 15px;border-radius:9px;white-space:nowrap}
+nav button.active,.btn{background:#8051bd;color:white}
+main{padding:20px;max-width:1100px;margin:auto}
+h1{font-size:27px;margin-bottom:5px}
+.muted{color:#92889f;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.card{background:#171320;border:1px solid #30283c;padding:17px;border-radius:13px}
+.card small{letter-spacing:1px}
+.value{font-size:22px;font-weight:bold;margin-top:13px}
+.page{display:none}
+.page.active{display:block}
+input,select{width:100%;padding:12px;background:#100e17;color:white;border:1px solid #40334f;border-radius:8px;margin:7px 0}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #30283c;font-size:12px}
+.wrap{overflow:auto}
+#ticker{color:#c49cff;letter-spacing:3px;font-size:10px;white-space:nowrap;overflow:hidden;padding:13px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
-<div id="gate">
- <div class="auth">
-  <div class="brand">ViceCityPhone<small>BUSINESS MANAGEMENT SYSTEM</small></div>
-  <div class="ticker" style="margin-top:20px"><span>THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ </span></div>
-  <h2 id="gateTitle">Create your PIN</h2>
-  <p class="sub" id="gateDesc">Buat PIN enam digit untuk aplikasi.</p>
-  <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="6 digit PIN">
-  <button class="btn primary" id="pinButton" style="width:100%">Lanjutkan</button>
-  <p class="sub" id="pinError"></p>
- </div>
-</div>
-
-<div id="app" class="hidden">
- <aside class="sidebar">
-  <div class="brand">ViceCityPhone<small>BUSINESS MANAGEMENT SYSTEM</small></div>
-  <div class="nav-title">MAIN MENU</div>
-  <nav class="nav" id="desktopNav">
-   <button class="active" data-page="dashboard">◫　Dashboard</button>
-   <button data-page="cashflow">↗　Cashflow</button>
-   <button data-page="inventory">▣　Inventory</button>
-   <button data-page="followups">☷　Follow-up Tracker</button>
-   <button data-page="sales">▤　Sales & COD</button>
-   <button data-page="reports">⌁　Reports</button>
-   <button data-page="employees">♙　Employees</button>
-   <button data-page="history">◷　History</button>
-   <button data-page="settings">⚙　Settings</button>
-  </nav>
-  <div class="side-bottom">PRIVATE OWNER WORKSPACE<br>VICECITYPHONE · LOCAL DATABASE</div>
- </aside>
-
- <main class="main">
-  <div class="mobile-brand"><div class="brand">ViceCityPhone<small>BUSINESS MANAGEMENT SYSTEM</small></div></div>
-  <div class="top"><span>WORKSPACE / <b id="crumb">DASHBOARD</b></span><button class="btn small" onclick="lockApp()">Lock app</button></div>
-  <div class="ticker"><span>THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ </span></div>
-
-  <section class="page active" id="dashboard">
-   <div class="heading"><div><div class="eyebrow">BUSINESS OVERVIEW</div><h1>Dashboard</h1><div class="sub">Ringkasan bisnis dan keuangan.</div></div><button class="btn" onclick="refresh()">Refresh</button></div>
-   <div class="metrics">
-    <div class="metric"><div class="metric-label">TOTAL SALDO</div><div class="metric-value" id="mBalance">Rp0</div><div class="sub">Kas bisnis</div></div>
-    <div class="metric"><div class="metric-label">MODAL INVENTORY</div><div class="metric-value" id="mStock">Rp0</div><div class="sub">Unit aktif</div></div>
-    <div class="metric"><div class="metric-label">NET PROFIT</div><div class="metric-value green" id="mProfit">Rp0</div><div class="sub">Profit terealisasi</div></div>
-    <div class="metric"><div class="metric-label">OMZET BULAN INI</div><div class="metric-value" id="mRevenue">Rp0</div></div>
-    <div class="metric"><div class="metric-label">UANG MASUK BULAN INI</div><div class="metric-value green" id="mIn">Rp0</div></div>
-    <div class="metric"><div class="metric-label">UANG KELUAR BULAN INI</div><div class="metric-value red" id="mOut">Rp0</div></div>
-    <div class="metric"><div class="metric-label">UNIT TERSEDIA</div><div class="metric-value" id="mAvailable">0</div></div>
-    <div class="metric"><div class="metric-label">UNIT TERJUAL</div><div class="metric-value" id="mSold">0</div></div>
-   </div>
-   <div class="grid2">
-    <div class="panel"><div class="panel-head"><h3>Cashflow analytics</h3><select id="chartDays" onchange="drawChart()" style="background:#100e17;color:white;border:1px solid var(--line);padding:7px;border-radius:8px"><option value="7">7 hari</option><option value="30">30 hari</option><option value="90">90 hari</option></select></div><div style="height:190px"><canvas id="chart"></canvas></div></div>
-    <div class="panel"><div class="panel-head"><h3>Inventory overview</h3><small>STATUS UNIT</small></div><div id="statusOverview"></div></div>
-   </div>
-   <div class="panel" style="margin-top:12px"><div class="panel-head"><h3>Aktivitas terbaru</h3></div><div id="recent"></div></div>
-  </section>
-
-  <section class="page" id="cashflow">
-   <div class="heading"><div><div class="eyebrow">FINANCIAL CONTROL</div><h1>Cashflow</h1><div class="sub">Catatan pemasukan dan pengeluaran.</div></div><button class="btn primary" onclick="openTx()">+ Transaksi</button></div>
-   <div class="metrics">
-    <div class="metric"><div class="metric-label">SALDO</div><div class="metric-value" id="cBalance">Rp0</div></div>
-    <div class="metric"><div class="metric-label">PEMASUKAN</div><div class="metric-value green" id="cIn">Rp0</div></div>
-    <div class="metric"><div class="metric-label">PENGELUARAN</div><div class="metric-value red" id="cOut">Rp0</div></div>
-    <div class="metric"><div class="metric-label">SALDO AWAL</div><div class="metric-value" id="cOpening">Rp0</div></div>
-   </div>
-   <div class="panel">
-    <div class="toolbar"><input id="txSearch" placeholder="Cari transaksi..." oninput="renderTx()"><select id="txType" onchange="renderTx()"><option value="">Semua jenis</option><option>INCOME</option><option>EXPENSE</option></select><input type="date" id="txFrom" onchange="renderTx()"><input type="date" id="txTo" onchange="renderTx()"></div>
-    <div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>NAMA</th><th>KATEGORI</th><th>METODE</th><th>NOMINAL</th><th>AKSI</th></tr></thead><tbody id="txRows"></tbody></table></div>
-   </div>
-  </section>
-
-  <section class="page" id="inventory">
-   <div class="heading"><div><div class="eyebrow">STOCK CONTROL</div><h1>Inventory</h1><div class="sub">Database unit dan perhitungan modal.</div></div><button class="btn primary" onclick="openUnit()">+ Tambah unit</button></div>
-   <div class="toolbar"><input id="unitSearch" placeholder="Cari kode, model, IMEI..." oninput="renderUnits()"><select id="unitFilter" onchange="renderUnits()"><option value="">Semua status</option></select></div>
-   <div class="panel"><div class="panel-head"><h3>Daftar inventory</h3><small id="unitCount">0 UNIT</small></div><div class="unit-grid" id="unitCards"></div></div>
-  </section>
-
-  <section class="page" id="followups">
-   <div class="heading"><div><div class="eyebrow">SALES PIPELINE</div><h1>Follow-up Tracker</h1><div class="sub">Pantau calon pembeli dan status unit.</div></div><button class="btn primary" onclick="openFollowup()">+ Follow-up</button></div>
-   <div class="panel"><div class="panel-head"><h3>Pipeline</h3></div><div class="kanban" id="kanban"></div></div>
-   <div class="panel" style="margin-top:12px"><h3>Follow-up terlambat</h3><div id="overdue"></div></div>
-  </section>
-
-  <section class="page" id="sales">
-   <div class="heading"><div><div class="eyebrow">SALES OPERATIONS</div><h1>Sales & COD</h1><div class="sub">Catatan penjualan dan pembayaran.</div></div><button class="btn primary" onclick="openSale()">+ Penjualan</button></div>
-   <div class="panel"><div class="table-wrap"><table><thead><tr><th>TANGGAL</th><th>UNIT</th><th>PEMBELI</th><th>HARGA</th><th>HPP</th><th>PROFIT</th><th>DITERIMA</th></tr></thead><tbody id="saleRows"></tbody></table></div></div>
-  </section>
-
-  <section class="page" id="reports">
-   <div class="heading"><div><div class="eyebrow">BUSINESS ANALYTICS</div><h1>Reports</h1><div class="sub">Laporan laba rugi dan mingguan.</div></div><button class="btn" onclick="window.print()">Cetak / PDF</button></div>
-   <div class="toolbar"><input type="date" id="rFrom"><input type="date" id="rTo"><button class="btn primary" onclick="renderReports()">Tampilkan</button><button class="btn" onclick="exportCSV()">Export CSV</button></div>
-   <div class="report-grid">
-    <div class="report-card"><small>REVENUE</small><strong id="rRevenue">Rp0</strong></div>
-    <div class="report-card"><small>HPP</small><strong id="rCOGS">Rp0</strong></div>
-    <div class="report-card"><small>GROSS PROFIT</small><strong id="rGross" class="green">Rp0</strong></div>
-    <div class="report-card"><small>BIAYA OPERASIONAL</small><strong id="rOps">Rp0</strong></div>
-    <div class="report-card"><small>NET PROFIT</small><strong id="rNet">Rp0</strong></div>
-    <div class="report-card"><small>PROFIT MARGIN</small><strong id="rMargin">0%</strong></div>
-   </div>
-   <div class="grid2" style="margin-top:12px"><div class="panel"><h3>Weekly report</h3><div id="weekly"></div></div><div class="panel"><h3>Expense analysis</h3><div id="expenseAnalysis"></div></div></div>
-  </section>
-
-  <section class="page" id="employees">
-   <div class="heading"><div><div class="eyebrow">TEAM MANAGEMENT</div><h1>Employees</h1><div class="sub">Data karyawan dan pembayaran.</div></div><button class="btn primary" onclick="openEmployee()">+ Karyawan</button></div>
-   <div class="panel"><div class="table-wrap"><table><thead><tr><th>NAMA</th><th>JABATAN</th><th>TUGAS</th><th>GAJI</th><th>AKSI</th></tr></thead><tbody id="employeeRows"></tbody></table></div></div>
-  </section>
-
-  <section class="page" id="history">
-   <div class="heading"><div><div class="eyebrow">SYSTEM RECORDS</div><h1>History</h1><div class="sub">Riwayat aktivitas aplikasi.</div></div></div>
-   <div class="panel"><input id="auditSearch" placeholder="Cari aktivitas..." oninput="renderAudit()" style="width:100%;padding:10px;background:#100e17;color:white;border:1px solid var(--line);border-radius:8px"><div id="auditRows"></div></div>
-  </section>
-
-  <section class="page" id="settings">
-   <div class="heading"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><div class="sub">Konfigurasi dan backup database.</div></div></div>
-   <div class="grid2">
-    <div class="panel">
-     <h3>Business settings</h3>
-     <form id="settingsForm" style="margin-top:15px">
-      <div class="field"><label>Nama bisnis</label><input name="name" id="businessName"></div>
-      <div class="field"><label>Saldo awal</label><input name="opening" id="opening" type="number" min="0"></div>
-      <button class="btn primary">Simpan</button>
-     </form>
-     <hr style="border-color:var(--line);margin:20px 0">
-     <button class="btn" onclick="changePin()">Ganti PIN</button>
-     <button class="btn" onclick="lockApp()">Kunci aplikasi</button>
-    </div>
-    <div class="panel">
-     <h3>Backup & restore</h3><p class="sub">Download salinan database lokal.</p>
-     <button class="btn primary" style="width:100%" onclick="backup()">Download backup JSON</button>
-     <label class="btn" style="display:block;text-align:center;margin-top:10px">Restore backup JSON<input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreBackup(event)"></label>
-     <p class="sub" style="margin-top:20px">Database: IndexedDB<br>Mode: Single device<br>Cloud sync: Tidak aktif</p>
-     <div class="activity">Database <b class="green" id="dbStatus">Aktif</b></div>
-    </div>
-   </div>
-  </section>
- </main>
-</div>
-
-<nav class="bottom-nav" id="mobileNav">
- <button class="active" data-page="dashboard">⌂<br>Home</button>
- <button data-page="cashflow">↗<br>Finance</button>
- <button data-page="inventory">▣<br>Stock</button>
- <button data-page="followups">☷<br>Follow-up</button>
- <button data-page="settings">⚙<br>Settings</button>
+<header>
+ <div class="logo">ViceCityPhone</div>
+ <small>BUSINESS MANAGEMENT SYSTEM</small>
+</header>
+<div id="ticker">THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦ THE WORLD IS YOURS ✦</div>
+<nav>
+ <button class="active" onclick="show('dashboard',this)">Dashboard</button>
+ <button onclick="show('inventory',this)">Inventory</button>
+ <button onclick="show('cashflow',this)">Cashflow</button>
+ <button onclick="show('reports',this)">Reports</button>
 </nav>
-<div id="modalRoot"></div><div id="toastRoot"></div>
-
+<main>
+<section id="dashboard" class="page active">
+ <h1>Dashboard</h1>
+ <p class="muted">Business overview · ViceCityPhone</p>
+ <div class="grid">
+  <div class="card"><small>TOTAL SALDO</small><div class="value" id="balance">Rp0</div></div>
+  <div class="card"><small>MODAL INVENTORY</small><div class="value" id="capital">Rp0</div></div>
+  <div class="card"><small>TOTAL PROFIT</small><div class="value" id="profit">Rp0</div></div>
+  <div class="card"><small>UNIT TERSEDIA</small><div class="value" id="stock">0</div></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h3>Latest activity</h3>
+  <p class="muted" id="activity">Belum ada aktivitas.</p>
+ </div>
+</section>
+<section id="inventory" class="page">
+ <h1>Inventory</h1>
+ <p class="muted">Kelola stok iPhone bisnis lo.</p>
+ <div class="card">
+  <input id="model" placeholder="Model iPhone">
+  <input id="buy" type="number" placeholder="Harga beli">
+  <input id="repair" type="number" placeholder="Biaya repair">
+  <input id="target" type="number" placeholder="Target harga jual">
+  <button class="btn" onclick="addUnit()">Tambah unit</button>
+ </div>
+ <div class="wrap"><table><thead><tr><th>MODEL</th><th>MODAL</th><th>TARGET</th><th>EST. PROFIT</th></tr></thead><tbody id="units"></tbody></table></div>
+</section>
+<section id="cashflow" class="page">
+ <h1>Cashflow</h1>
+ <p class="muted">Catat pemasukan dan pengeluaran.</p>
+ <div class="card">
+  <select id="type"><option value="IN">Pemasukan</option><option value="OUT">Pengeluaran</option></select>
+  <input id="description" placeholder="Keterangan transaksi">
+  <input id="amount" type="number" placeholder="Nominal">
+  <button class="btn" onclick="addTransaction()">Simpan transaksi</button>
+ </div>
+ <div class="wrap"><table><thead><tr><th>KETERANGAN</th><th>JENIS</th><th>NOMINAL</th></tr></thead><tbody id="transactions"></tbody></table></div>
+</section>
+<section id="reports" class="page">
+ <h1>Reports</h1>
+ <p class="muted">Ringkasan bisnis.</p>
+ <div class="grid">
+  <div class="card"><small>TOTAL PEMASUKAN</small><div class="value" id="income">Rp0</div></div>
+  <div class="card"><small>TOTAL PENGELUARAN</small><div class="value" id="expense">Rp0</div></div>
+ </div>
+</section>
+</main>
 <script>
-"use strict";
-
-/* DATABASE */
-const DB_NAME="VCP_BMS_V2";
-let db;
-let state={settings:{name:"VICECITYPHONE",opening:0},units:[],transactions:[],sales:[],employees:[],followups:[],audit:[]};
-const $=id=>document.getElementById(id);
-const uid=()=>crypto.randomUUID();
-const money=n=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(n)||0);
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const day=d=>new Date(d).toLocaleDateString("en-CA");
-const labelDate=d=>d?new Date(d).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"}):"-";
-const statuses=["BARU DIBELI","BELUM QC","DALAM PROSES QC","PERLU PERBAIKAN","DALAM PROSES PERBAIKAN","SIAP DIJUAL","SEDANG DIPROMOSIKAN","ADA CALON PEMBELI","FOLLOW-UP CALON PEMBELI","NEGOSIASI","BOOKING","COD TERJADWAL","BERHASIL TERJUAL","DIBATALKAN"];
-const categories=["Penjualan unit","Tambahan modal","Pendapatan lain","Pengembalian dana","Pembelian unit","Biaya LCD","Biaya baterai","Biaya backglass","Biaya sparepart","Biaya teknisi","Gaji karyawan","Transportasi COD","Biaya iklan","Biaya operasional","Pengeluaran pribadi","Pengeluaran lainnya"];
-const operating=["Biaya teknisi","Gaji karyawan","Transportasi COD","Biaya iklan","Biaya operasional","Pengeluaran pribadi","Pengeluaran lainnya"];
-const cost=u=>Number(u.purchase||0)+Number(u.repair||0)+Number(u.extra||0);
-const activeUnits=()=>state.units.filter(u=>!["BERHASIL TERJUAL","DIBATALKAN"].includes(u.status));
-const cashIn=()=>state.transactions.filter(t=>t.type==="INCOME").reduce((a,t)=>a+t.amount,0);
-const cashOut=()=>state.transactions.filter(t=>t.type==="EXPENSE").reduce((a,t)=>a+t.amount,0);
-const balance=()=>Number(state.settings.opening||0)+cashIn()-cashOut();
-const netProfit=()=>state.sales.reduce((a,s)=>a+s.price-s.cogs,0)-state.transactions.filter(t=>t.type==="EXPENSE"&&t.class==="OPERATING").reduce((a,t)=>a+t.amount,0);
-const options=(arr,v)=>arr.map(x=>`<option value="${safe(x)}" ${x===v?"selected":""}>${safe(x)}</option>`).join("");
-
-function openDB(){return new Promise((resolve,reject)=>{
- const r=indexedDB.open(DB_NAME,1);
- r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("data"))r.result.createObjectStore("data",{keyPath:"id"})};
- r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
-})}
-function loadDB(){return new Promise((resolve,reject)=>{
- const r=db.transaction("data","readonly").objectStore("data").get("main");
- r.onsuccess=()=>resolve(r.result?.value||null);r.onerror=()=>reject(r.error);
-})}
-function save(){return new Promise((resolve,reject)=>{
- const tx=db.transaction("data","readwrite");
- tx.objectStore("data").put({id:"main",value:state});
- tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-})}
-function toast(msg){$("toastRoot").innerHTML=`<div class="toast">${safe(msg)}</div>`;setTimeout(()=>$("toastRoot").innerHTML="",2600)}
-function log(action,type,id,detail){state.audit.unshift({id:uid(),action,type,recordId:id,detail,date:new Date().toISOString()});if(state.audit.length>2000)state.audit.length=2000}
-async function fileData(file){return new Promise((resolve,reject)=>{
- const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);
-})}
-
-/* PIN */
-const PIN_HASH="vcp_pin_hash",PIN_SALT="vcp_pin_salt";
-let pinStage=1,pinFirst="";
-async function hashPin(p){const data=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(p));return [...new Uint8Array(data)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-function gate(){
- $("gate").classList.remove("hidden");$("app").classList.add("hidden");
- pinStage=1;pinFirst="";$("pinInput").value="";$("pinError").textContent="";
- const exists=localStorage.getItem(PIN_HASH);
- $("gateTitle").textContent=exists?"Enter your PIN":"Create your PIN";
- $("gateDesc").textContent=exists?"Masukkan PIN enam digit.":"Buat PIN enam digit.";
+let units=JSON.parse(localStorage.getItem("vcp_units")||"[]");
+let transactions=JSON.parse(localStorage.getItem("vcp_transactions")||"[]");
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+function show(id,btn){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
 }
-async function submitPin(){
- const p=$("pinInput").value.trim();
- if(!/^\d{6}$/.test(p)){$("pinError").textContent="PIN harus enam angka.";return}
- try{
-  if(localStorage.getItem(PIN_HASH)){
-   if(await hashPin(localStorage.getItem(PIN_SALT)+p)!==localStorage.getItem(PIN_HASH)){$("pinError").textContent="PIN salah.";return}
-  }else if(pinStage===1){
-   pinFirst=p;pinStage=2;$("pinInput").value="";$("gateTitle").textContent="Confirm your PIN";$("gateDesc").textContent="Masukkan ulang PIN.";return;
-  }else{
-   if(p!==pinFirst){pinStage=1;pinFirst="";$("pinInput").value="";$("gateTitle").textContent="Create your PIN";$("pinError").textContent="PIN tidak cocok.";return}
-   const salt=uid();localStorage.setItem(PIN_SALT,salt);localStorage.setItem(PIN_HASH,await hashPin(salt+p));
-  }
-  $("gate").classList.add("hidden");$("app").classList.remove("hidden");refresh();
- }catch(e){$("pinError").textContent=e.message}
+function addUnit(){
+ let model=document.getElementById("model").value.trim();
+ let buy=Number(document.getElementById("buy").value);
+ let repair=Number(document.getElementById("repair").value);
+ let target=Number(document.getElementById("target").value);
+ if(!model||buy<=0||target<=0){alert("Isi model, harga beli, dan target jual.");return}
+ units.push({model,buy,repair,target});
+ transactions.push({description:"Pembelian "+model,type:"OUT",amount:buy+repair});
+ localStorage.setItem("vcp_units",JSON.stringify(units));
+ localStorage.setItem("vcp_transactions",JSON.stringify(transactions));
+ document.querySelectorAll("#inventory input").forEach(x=>x.value="");
+ render();
 }
-$("pinButton").onclick=submitPin;
-$("pinInput").addEventListener("keydown",e=>{if(e.key==="Enter")submitPin()});
-function lockApp(){gate()}
-async function changePin(){
- const old=prompt("Masukkan PIN lama");if(old===null)return;
- if(await hashPin(localStorage.getItem(PIN_SALT)+old)!==localStorage.getItem(PIN_HASH)){toast("PIN lama salah");return}
- localStorage.removeItem(PIN_HASH);localStorage.removeItem(PIN_SALT);gate();
+function addTransaction(){
+ let description=document.getElementById("description").value.trim();
+ let amount=Number(document.getElementById("amount").value);
+ let type=document.getElementById("type").value;
+ if(!description||amount<=0){alert("Isi keterangan dan nominal.");return}
+ transactions.push({description,type,amount});
+ localStorage.setItem("vcp_transactions",JSON.stringify(transactions));
+ document.getElementById("description").value="";
+ document.getElementById("amount").value="";
+ render();
 }
-
-/* NAVIGATION */
-function go(page){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- $("crumb").textContent=page.toUpperCase();renderPage(page);
+function render(){
+ let inc=transactions.filter(x=>x.type==="IN").reduce((a,x)=>a+x.amount,0);
+ let out=transactions.filter(x=>x.type==="OUT").reduce((a,x)=>a+x.amount,0);
+ let capital=units.reduce((a,x)=>a+x.buy+x.repair,0);
+ document.getElementById("balance").textContent=rupiah(inc-out);
+ document.getElementById("capital").textContent=rupiah(capital);
+ document.getElementById("profit").textContent=rupiah(0);
+ document.getElementById("stock").textContent=units.length;
+ document.getElementById("income").textContent=rupiah(inc);
+ document.getElementById("expense").textContent=rupiah(out);
+ document.getElementById("units").innerHTML=units.map(x=>`<tr><td>${escapeHTML(x.model)}</td><td>${rupiah(x.buy+x.repair)}</td><td>${rupiah(x.target)}</td><td>${rupiah(x.target-x.buy-x.repair)}</td></tr>`).join("");
+ document.getElementById("transactions").innerHTML=transactions.map(x=>`<tr><td>${escapeHTML(x.description)}</td><td>${x.type==="IN"?"Masuk":"Keluar"}</td><td>${rupiah(x.amount)}</td></tr>`).join("");
+ document.getElementById("activity").textContent=transactions.length+" transaksi tercatat.";
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
-
-/* MODAL */
-function modal(title,html){
- $("modalRoot").innerHTML=`<div class="modal-bg" id="modalBg"><div class="modal"><div class="modal-head"><h2>${safe(title)}</h2><button class="close" onclick="closeModal()">×</button></div>${html}</div></div>`;
- $("modalBg").onclick=e=>{if(e.target.id==="modalBg")closeModal()};
-}
-function closeModal(){$("modalRoot").innerHTML=""}
-
-/* CASHFLOW */
-function openTx(old=null){
- const t=old||{};
- modal(old?"Edit transaksi":"Tambah transaksi",`
- <form id="txForm"><div class="formgrid">
- <div class="field"><label>Jenis</label><select name="type">${options(["INCOME","EXPENSE"],t.type||"EXPENSE")}</select></div>
- <div class="field"><label>Kategori</label><select name="category">${options(categories,t.category||"Pengeluaran lainnya")}</select></div>
- <div class="field"><label>Nama transaksi</label><input name="name" required value="${safe(t.name||"")}"></div>
- <div class="field"><label>Nominal</label><input name="amount" type="number" min="1" required value="${t.amount||""}"></div>
- <div class="field"><label>Metode pembayaran</label><select name="method">${options(["Cash","Transfer bank","QRIS","E-wallet","Lainnya"],t.method||"Cash")}</select></div>
- <div class="field"><label>Akun</label><input name="account" value="${safe(t.account||"Kas bisnis")}"></div>
- <div class="field"><label>Tanggal</label><input name="date" type="datetime-local" value="${t.date?new Date(t.date).toISOString().slice(0,16):new Date().toISOString().slice(0,16)}"></div>
- <div class="field"><label>Unit terkait</label><select name="unit"><option value="">Tidak ada</option>${state.units.map(u=>`<option value="${u.id}" ${u.id===t.unitId?"selected":""}>${safe(u.code)} · ${safe(u.model)}</option>`).join("")}</select></div>
- <div class="field full"><label>Deskripsi</label><textarea name="description">${safe(t.description||"")}</textarea></div>
- <div class="field full"><label>Bukti foto</label><input name="proof" type="file" accept="image/*"></div>
- </div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn primary">Simpan</button></div></form>`);
- $("txForm").onsubmit=async e=>{
-  e.preventDefault();
-  try{
-   const f=new FormData(e.target);let proof=t.proof||null;const file=f.get("proof");if(file&&file.size)proof=await fileData(file);
-   const category=f.get("category");
-   const row={...t,id:t.id||uid(),type:f.get("type"),category,name:f.get("name"),amount:Number(f.get("amount")),method:f.get("method"),account:f.get("account"),date:new Date(f.get("date")).toISOString(),unitId:f.get("unit")||null,description:f.get("description"),proof,class:operating.includes(category)?"OPERATING":category==="Pembelian unit"?"INVENTORY":"OTHER"};
-   if(old){state.transactions=state.transactions.map(x=>x.id===old.id?row:x);log("EDIT","Transaksi",row.id,row.name)}
-   else{state.transactions.push(row);log("CREATE","Transaksi",row.id,row.name)}
-   await save();closeModal();refresh();toast("Transaksi tersimpan");
-  }catch(err){alert("Gagal: "+err.message)}
- };
-}
-async function deleteTx(id){
- const t=state.transactions.find(x=>x.id===id);if(!t||!confirm("Hapus transaksi ini?"))return;
- state.transactions=state.transactions.filter(x=>x.id!==id);log("DELETE","Transaksi",id,t.name);await save();refresh();
-}
-function renderTx(){
- const q=($("txSearch").value||"").toLowerCase(),type=$("txType").value,from=$("txFrom").value,to=$("txTo").value;
- const rows=state.transactions.filter(t=>{const d=day(t.date);return(!q||[t.name,t.category,t.description,t.account].join(" ").toLowerCase().includes(q))&&(!type||t.type===type)&&(!from||d>=from)&&(!to||d<=to)}).sort((a,b)=>b.date.localeCompare(a.date));
- $("txRows").innerHTML=rows.map(t=>`<tr><td>${labelDate(t.date)}</td><td><b>${safe(t.name)}</b><small>${safe(t.account)}</small></td><td>${safe(t.category)}</td><td>${safe(t.method)}</td><td class="${t.type==="INCOME"?"green":"red"}">${t.type==="INCOME"?"+":"−"}${money(t.amount)}</td><td><button class="btn small" onclick="editTx('${t.id}')">Edit</button> <button class="btn small danger" onclick="deleteTx('${t.id}')">Hapus</button></td></tr>`).join("")||'<tr><td colspan="6" class="empty">Belum ada transaksi.</td></tr>';
-}
-function editTx(id){openTx(state.transactions.find(x=>x.id===id))}
-function renderCash(){
- $("cBalance").textContent=money(balance());$("cIn").textContent=money(cashIn());$("cOut").textContent=money(cashOut());$("cOpening").textContent=money(state.settings.opening);renderTx();
-}
-
-/* INVENTORY */
-function openUnit(old=null){
- const u=old||{};
- modal(old?"Edit unit":"Tambah unit",`
- <form id="unitForm"><div class="formgrid">
- <div class="field"><label>Kode unit</label><input name="code" required value="${safe(u.code||"")}" placeholder="VCP-001"></div>
- <div class="field"><label>Model</label><input name="model" required value="${safe(u.model||"")}" placeholder="iPhone 11 Pro"></div>
- <div class="field"><label>Storage</label><select name="storage">${options(["64GB","128GB","256GB","512GB","1TB"],u.storage||"128GB")}</select></div>
- <div class="field"><label>Warna</label><input name="color" value="${safe(u.color||"")}"></div>
- <div class="field"><label>IMEI / Serial</label><input name="imei" value="${safe(u.imei||"")}"></div>
- <div class="field"><label>Kondisi</label><select name="condition">${options(["Like New","Excellent","Good","Fair","Minus"],u.condition||"Good")}</select></div>
- <div class="field"><label>Battery health (%)</label><input name="battery" type="number" min="0" max="100" value="${u.battery??""}"></div>
- <div class="field"><label>Kelengkapan</label><input name="completeness" value="${safe(u.completeness||"Unit only")}"></div>
- <div class="field"><label>Harga beli</label><input name="purchase" type="number" min="0" required value="${u.purchase??""}"></div>
- <div class="field"><label>Biaya repair</label><input name="repair" type="number" min="0" value="${u.repair||0}"></div>
- <div class="field"><label>Biaya tambahan</label><input name="extra" type="number" min="0" value="${u.extra||0}"></div>
- <div class="field"><label>Target jual</label><input name="target" type="number" min="0" value="${u.target||""}"></div>
- <div class="field"><label>Status</label><select name="status">${options(statuses,u.status||"BARU DIBELI")}</select></div>
- <div class="field"><label>Tanggal beli</label><input name="date" type="date" value="${u.date||day(new Date())}"></div>
- <div class="field full"><label>Catatan QC</label><textarea name="notes">${safe(u.notes||"")}</textarea></div>
- </div><div class="sub" id="unitCalc">Total modal: ${money(cost(u))}</div>
- <div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn primary">Simpan unit</button></div></form>`);
- const form=$("unitForm");
- ["purchase","repair","extra"].forEach(n=>form.elements[n].addEventListener("input",()=>{$("unitCalc").textContent="Total modal: "+money(Number(form.elements.purchase.value||0)+Number(form.elements.repair.value||0)+Number(form.elements.extra.value||0))}));
- form.onsubmit=async e=>{
-  e.preventDefault();
-  const f=new FormData(form),row={...u,id:u.id||uid(),code:f.get("code").trim(),model:f.get("model").trim(),storage:f.get("storage"),color:f.get("color"),imei:f.get("imei"),condition:f.get("condition"),battery:Number(f.get("battery")||0),completeness:f.get("completeness"),purchase:Number(f.get("purchase")),repair:Number(f.get("repair")||0),extra:Number(f.get("extra")||0),target:Number(f.get("target")||0),status:f.get("status"),date:f.get("date"),notes:f.get("notes")};
-  if(state.units.some(x=>x.code.toLowerCase()===row.code.toLowerCase()&&x.id!==row.id)){alert("Kode unit sudah digunakan.");return}
-  if(old){state.units=state.units.map(x=>x.id===old.id?row:x);log("EDIT","Unit",row.id,row.code)}
-  else{
-   state.units.push(row);
-   state.transactions.push({id:uid(),type:"EXPENSE",category:"Pembelian unit",name:"Pembelian "+row.code,amount:row.purchase,method:"Cash",account:"Kas bisnis",date:new Date(row.date).toISOString(),unitId:row.id,class:"INVENTORY",description:"Modal pembelian unit"});
-   if(row.repair+row.extra>0)state.transactions.push({id:uid(),type:"EXPENSE",category:"Biaya sparepart",name:"Biaya awal "+row.code,amount:row.repair+row.extra,method:"Cash",account:"Kas bisnis",date:new Date().toISOString(),unitId:row.id,class:"INVENTORY",description:"Biaya perbaikan dan tambahan"});
-   log("CREATE","Unit",row.id,row.code);
-  }
-  await save();closeModal();refresh();toast("Unit tersimpan");
- };
-}
-async function deleteUnit(id){
- const u=state.units.find(x=>x.id===id);if(!u||!confirm("Hapus unit "+u.code+"?"))return;
- if(state.sales.some(s=>s.unitId===id)){alert("Unit sudah memiliki transaksi penjualan. Jangan hapus, ubah statusnya saja.");return}
- state.units=state.units.filter(x=>x.id!==id);log("DELETE","Unit",id,u.code);await save();refresh();
-}
-function renderUnits(){
- const q=($("unitSearch").value||"").toLowerCase(),filter=$("unitFilter").value;
- const rows=state.units.filter(u=>(!q||[u.code,u.model,u.imei,u.color].join(" ").toLowerCase().includes(q))&&(!filter||u.status===filter));
- $("unitCount").textContent=rows.length+" UNIT";
- $("unitCards").innerHTML=rows.map(u=>`<div class="unit"><div style="display:flex;justify-content:space-between;gap:8px"><b>${safe(u.model)}</b><span class="badge">${safe(u.status)}</span></div><div class="sub">${safe(u.code)} · ${safe(u.storage)} · ${safe(u.color)}</div><div class="unit-details"><div><small>HARGA BELI</small><b>${money(u.purchase)}</b></div><div><small>TOTAL MODAL</small><b>${money(cost(u))}</b></div><div><small>TARGET JUAL</small><b>${money(u.target)}</b></div><div><small>EST. PROFIT</small><b class="${u.target-cost(u)>=0?"green":"red"}">${money(u.target-cost(u))}</b></div><div><small>BATTERY HEALTH</small><b>${u.battery||0}%</b></div><div><small>IMEI</small><b>${safe(u.imei||"-")}</b></div></div><div class="sub">${safe(u.notes||"Tidak ada catatan QC")}</div><div style="display:flex;gap:6px;margin-top:12px"><button class="btn small" onclick="editUnit('${u.id}')">Edit</button><button class="btn small danger" onclick="deleteUnit('${u.id}')">Hapus</button></div></div>`).join("")||'<div class="empty">Belum ada unit.</div>';
- $("unitFilter").innerHTML='<option value="">Semua status</option>'+options(statuses,filter);
-}
-function editUnit(id){openUnit(state.units.find(x=>x.id===id))}
-
-/* FOLLOW-UP */
-function openFollowup(old=null){
- const f=old||{};
- modal(old?"Edit follow-up":"Tambah follow-up",`
- <form id="followForm"><div class="formgrid">
- <div class="field"><label>Unit</label><select name="unitId" required>${state.units.filter(u=>!["BERHASIL TERJUAL","DIBATALKAN"].includes(u.status)).map(u=>`<option value="${u.id}" ${u.id===f.unitId?"selected":""}>${safe(u.code)} · ${safe(u.model)}</option>`).join("")}</select></div>
- <div class="field"><label>Nama calon pembeli</label><input name="customer" required value="${safe(f.customer||"")}"></div>
- <div class="field"><label>Nomor kontak</label><input name="phone" value="${safe(f.phone||"")}"></div>
- <div class="field"><label>Status</label><select name="status">${options(["ADA CALON PEMBELI","FOLLOW-UP CALON PEMBELI","NEGOSIASI","BOOKING","COD TERJADWAL","DIBATALKAN"],f.status||"ADA CALON PEMBELI")}</select></div>
- <div class="field"><label>Penawaran harga</label><input name="offer" type="number" value="${f.offer||""}"></div>
- <div class="field"><label>Follow-up berikutnya</label><input name="next" type="datetime-local" value="${f.next?new Date(f.next).toISOString().slice(0,16):""}"></div>
- <div class="field"><label>PIC</label><input name="pic" value="${safe(f.pic||"")}"></div>
- <div class="field"><label>Catatan</label><input name="notes" value="${safe(f.notes||"")}"></div>
- </div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn primary">Simpan</button></div></form>`);
- $("followForm").onsubmit=async e=>{
-  e.preventDefault();const d=new FormData(e.target);
-  const row={...f,id:f.id||uid(),unitId:d.get("unitId"),customer:d.get("customer"),phone:d.get("phone"),status:d.get("status"),offer:Number(d.get("offer")||0),next:d.get("next")?new Date(d.get("next")).toISOString():null,pic:d.get("pic"),notes:d.get("notes"),updated:new Date().toISOString()};
-  if(old)state.followups=state.followups.map(x=>x.id===old.id?row:x);else state.followups.push(row);
-  const unit=state.units.find(x=>x.id===row.unitId);if(unit&&row.status!=="DIBATALKAN")unit.status=row.status;
-  log(old?"EDIT":"CREATE","Follow-up",row.id,row.customer);await save();closeModal();refresh();
- };
-}
-function renderFollowups(){
- const cols=["ADA CALON PEMBELI","FOLLOW-UP CALON PEMBELI","NEGOSIASI","BOOKING","COD TERJADWAL"];
- $("kanban").innerHTML=cols.map(c=>`<div class="kanban-col"><h3>${safe(c)} · ${state.followups.filter(f=>f.status===c).length}</h3>${state.followups.filter(f=>f.status===c).map(f=>`<div class="kanban-card"><b>${safe(f.customer)}</b><p>${safe(state.units.find(u=>u.id===f.unitId)?.code||"Unit tidak ditemukan")}</p><div class="sub">${money(f.offer)}</div><div class="sub">Next: ${labelDate(f.next)}</div><button class="btn small" style="margin-top:8px" onclick="editFollow('${f.id}')">Edit</button></div>`).join("")||'<div class="sub">Kosong</div>'}</div>`).join("");
- const late=state.followups.filter(f=>f.next&&new Date(f.next)<new Date()&&!["DIBATALKAN","COD TERJADWAL"].includes(f.status));
- $("overdue").innerHTML=late.map(f=>`<div class="activity"><span><b>${safe(f.customer)}</b><small>${safe(f.status)} · ${labelDate(f.next)}</small></span><button class="btn small" onclick="editFollow('${f.id}')">Update</button></div>`).join("")||'<div class="empty">Tidak ada follow-up terlambat.</div>';
-}
-function editFollow(id){openFollowup(state.followups.find(x=>x.id===id))}
-
-/* SALES */
-function openSale(){
- const available=state.units.filter(u=>!["BERHASIL TERJUAL","DIBATALKAN"].includes(u.status));
- if(!available.length){toast("Belum ada unit yang bisa dijual.");return}
- modal("Catat penjualan",`
- <form id="saleForm"><div class="formgrid">
- <div class="field full"><label>Pilih unit</label><select name="unitId" required>${available.map(u=>`<option value="${u.id}">${safe(u.code)} · ${safe(u.model)} · Modal ${money(cost(u))}</option>`).join("")}</select></div>
- <div class="field"><label>Nama pembeli</label><input name="customer" required></div>
- <div class="field"><label>Harga jual</label><input name="price" type="number" min="1" required></div>
- <div class="field"><label>Uang diterima sekarang</label><input name="received" type="number" min="0" required value="0"></div>
- <div class="field"><label>Metode pembayaran</label><select name="method">${options(["Cash","Transfer bank","QRIS","E-wallet","Lainnya"],"Cash")}</select></div>
- <div class="field"><label>Tanggal penjualan</label><input name="date" type="datetime-local" value="${new Date().toISOString().slice(0,16)}"></div>
- <div class="field"><label>Catatan COD</label><input name="notes"></div>
- </div><p class="sub">HPP dihitung otomatis dari harga beli + repair + biaya tambahan.</p><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn primary">Simpan penjualan</button></div></form>`);
- $("saleForm").onsubmit=async e=>{
-  e.preventDefault();const f=new FormData(e.target),u=state.units.find(x=>x.id===f.get("unitId"));
-  if(!u||state.sales.some(s=>s.unitId===u.id)){alert("Unit tidak tersedia atau sudah terjual.");return}
-  const price=Number(f.get("price")),received=Number(f.get("received"));
-  if(received>price){alert("Uang diterima tidak boleh melebihi harga jual.");return}
-  if(!confirm("Simpan penjualan "+u.code+" dengan profit "+money(price-cost(u))+"?"))return;
-  const row={id:uid(),unitId:u.id,code:u.code,model:u.model,customer:f.get("customer"),price,cogs:cost(u),received,method:f.get("method"),date:new Date(f.get("date")).toISOString(),notes:f.get("notes")};
-  state.sales.push(row);u.status="BERHASIL TERJUAL";
-  if(received>0)state.transactions.push({id:uid(),type:"INCOME",category:"Penjualan unit",name:"Penjualan "+u.code,amount:received,method:row.method,account:"Kas bisnis",date:row.date,unitId:u.id,class:"SALE",description:"Pembayaran diterima dari "+row.customer});
-  log("CREATE","Penjualan",row.id,row.code);await save();closeModal();refresh();
- };
-}
-function renderSales(){
- $("saleRows").innerHTML=state.sales.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(s=>`<tr><td>${labelDate(s.date)}</td><td><b>${safe(s.code)}</b><small>${safe(s.model)}</small></td><td>${safe(s.customer)}</td><td>${money(s.price)}</td><td>${money(s.cogs)}</td><td class="${s.price>=s.cogs?"green":"red"}">${money(s.price-s.cogs)}</td><td>${money(s.received)}</td></tr>`).join("")||'<tr><td colspan="7" class="empty">Belum ada penjualan.</td></tr>';
-}
-
-/* EMPLOYEES */
-function openEmployee(old=null){
- const e=old||{};
- modal(old?"Edit karyawan":"Tambah karyawan",`
- <form id="employeeForm"><div class="formgrid">
- <div class="field"><label>Nama</label><input name="name" required value="${safe(e.name||"")}"></div>
- <div class="field"><label>Jabatan</label><input name="role" required value="${safe(e.role||"")}"></div>
- <div class="field"><label>Tugas</label><input name="task" value="${safe(e.task||"")}"></div>
- <div class="field"><label>Gaji</label><input name="salary" type="number" min="0" value="${e.salary||0}"></div>
- <div class="field"><label>Komisi</label><input name="commission" type="number" min="0" value="${e.commission||0}"></div>
- </div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Batal</button><button class="btn primary">Simpan</button></div></form>`);
- $("employeeForm").onsubmit=async ev=>{
-  ev.preventDefault();const d=new FormData(ev.target),row={...e,id:e.id||uid(),name:d.get("name"),role:d.get("role"),task:d.get("task"),salary:Number(d.get("salary")||0),commission:Number(d.get("commission")||0)};
-  if(old)state.employees=state.employees.map(x=>x.id===old.id?row:x);else state.employees.push(row);
-  log(old?"EDIT":"CREATE","Karyawan",row.id,row.name);await save();closeModal();refresh();
- };
-}
-async function deleteEmployee(id){
- if(!confirm("Hapus data karyawan?"))return;
- state.employees=state.employees.filter(x=>x.id!==id);await save();refresh();
-}
-function renderEmployees(){
- $("employeeRows").innerHTML=state.employees.map(e=>`<tr><td><b>${safe(e.name)}</b></td><td>${safe(e.role)}</td><td>${safe(e.task)}</td><td>${money(e.salary)}<small>Komisi ${money(e.commission)}</small></td><td><button class="btn small" onclick="editEmployee('${e.id}')">Edit</button> <button class="btn small danger" onclick="deleteEmployee('${e.id}')">Hapus</button></td></tr>`).join("")||'<tr><td colspan="5" class="empty">Belum ada karyawan.</td></tr>';
-}
-function editEmployee(id){openEmployee(state.employees.find(x=>x.id===id))}
-
-/* REPORTS */
-function renderReports(){
- const from=$("rFrom").value,to=$("rTo").value;
- const sales=state.sales.filter(s=>(!from||day(s.date)>=from)&&(!to||day(s.date)<=to));
- const tx=state.transactions.filter(t=>(!from||day(t.date)>=from)&&(!to||day(t.date)<=to));
- const revenue=sales.reduce((a,s)=>a+s.price,0),cogs=sales.reduce((a,s)=>a+s.cogs,0),gross=revenue-cogs;
- const ops=tx.filter(t=>t.type==="EXPENSE"&&t.class==="OPERATING").reduce((a,t)=>a+t.amount,0),net=gross-ops;
- $("rRevenue").textContent=money(revenue);$("rCOGS").textContent=money(cogs);$("rGross").textContent=money(gross);$("rOps").textContent=money(ops);$("rNet").textContent=money(net);$("rMargin").textContent=(revenue?gross/revenue*100:0).toFixed(1)+"%";
- const weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);weekStart.setHours(0,0,0,0);
- const weeklySales=state.sales.filter(s=>new Date(s.date)>=weekStart);
- const weeklyTx=state.transactions.filter(t=>new Date(t.date)>=weekStart);
- $("weekly").innerHTML=`<div class="activity"><span>Penjualan 7 hari</span><b>${weeklySales.length} unit</b></div><div class="activity"><span>Omzet</span><b>${money(weeklySales.reduce((a,s)=>a+s.price,0))}</b></div><div class="activity"><span>Profit kotor</span><b class="green">${money(weeklySales.reduce((a,s)=>a+s.price-s.cogs,0))}</b></div><div class="activity"><span>Arus kas bersih</span><b>${money(weeklyTx.reduce((a,t)=>a+(t.type==="INCOME"?t.amount:-t.amount),0))}</b></div>`;
- const groups={};tx.filter(t=>t.type==="EXPENSE").forEach(t=>groups[t.category]=(groups[t.category]||0)+t.amount);
- $("expenseAnalysis").innerHTML=Object.entries(groups).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="activity"><span>${safe(k)}</span><b>${money(v)}</b></div>`).join("")||'<div class="empty">Belum ada pengeluaran.</div>';
-}
-function exportCSV(){
- const rows=[["Tanggal","Nama","Jenis","Kategori","Nominal","Metode","Akun"],...state.transactions.map(t=>[t.date,t.name,t.type,t.category,t.amount,t.method,t.account])];
- const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
- download("vicecityphone-cashflow.csv",csv,"text/csv");
-}
-function download(name,content,type){
- const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
-}
-
-/* DASHBOARD */
-function renderDashboard(){
- const month=new Date().toISOString().slice(0,7);
- const mt=state.transactions.filter(t=>t.date.slice(0,7)===month);
- const ms=state.sales.filter(s=>s.date.slice(0,7)===month);
- $("mBalance").textContent=money(balance());
- $("mStock").textContent=money(activeUnits().reduce((a,u)=>a+cost(u),0));
- $("mProfit").textContent=money(netProfit());
- $("mRevenue").textContent=money(ms.reduce((a,s)=>a+s.price,0));
- $("mIn").textContent=money(mt.filter(t=>t.type==="INCOME").reduce((a,t)=>a+t.amount,0));
- $("mOut").textContent=money(mt.filter(t=>t.type==="EXPENSE").reduce((a,t)=>a+t.amount,0));
- $("mAvailable").textContent=activeUnits().length;
- $("mSold").textContent=state.sales.length;
- $("statusOverview").innerHTML=statuses.filter(s=>state.units.some(u=>u.status===s)).map(s=>`<div class="activity"><span>${safe(s)}</span><b>${state.units.filter(u=>u.status===s).length}</b></div>`).join("")||'<div class="empty">Belum ada unit.</div>';
- $("recent").innerHTML=state.audit.slice(0,7).map(a=>`<div class="activity"><span>${safe(a.action)} · ${safe(a.type)}<small>${safe(a.detail)}</small></span><small>${labelDate(a.date)}</small></div>`).join("")||'<div class="empty">Belum ada aktivitas.</div>';
- drawChart();
-}
-function drawChart(){
- const canvas=$("chart");if(!canvas)return;
- const rect=canvas.getBoundingClientRect(),ratio=window.devicePixelRatio||1;
- canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;
- const ctx=canvas.getContext("2d");ctx.scale(ratio,ratio);
- const days=Number($("chartDays").value||7),w=rect.width,h=rect.height;
- const labels=[];
- for(let i=days-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);labels.push(day(d))}
- const values=labels.map(d=>{
-  const list=state.transactions.filter(t=>day(t.date)===d);
-  return {inc:list.filter(t=>t.type==="INCOME").reduce((a,t)=>a+t.amount,0),out:list.filter(t=>t.type==="EXPENSE").reduce((a,t)=>a+t.amount,0)};
- });
- const max=Math.max(1,...values.flatMap(v=>[v.inc,v.out]));
- ctx.strokeStyle="#30283c";ctx.fillStyle="#9b91a9";ctx.font="9px sans-serif";
- for(let i=0;i<4;i++){const y=12+i*(h-35)/3;ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke()}
- const step=(w-25)/days;
- values.forEach((v,i)=>{
-  const x=12+i*step+step*.16,bw=Math.max(2,step*.25);
-  const hi=v.inc/max*(h-45),ho=v.out/max*(h-45);
-  ctx.fillStyle="#a97ae9";ctx.fillRect(x,h-24-hi,bw,hi);
-  ctx.fillStyle="#d66d89";ctx.fillRect(x+bw+3,h-24-ho,bw,ho);
-  if(days<=7){ctx.fillStyle="#9b91a9";ctx.fillText(labels[i].slice(5),x-2,h-7)}
- });
-}
-window.addEventListener("resize",()=>{if($("dashboard").classList.contains("active"))drawChart()});
-
-/* HISTORY */
-function renderAudit(){
- const q=($("auditSearch").value||"").toLowerCase();
- $("auditRows").innerHTML=state.audit.filter(a=>[a.action,a.type,a.detail].join(" ").toLowerCase().includes(q)).slice(0,300).map(a=>`<div class="activity"><span><b>${safe(a.action)} · ${safe(a.type)}</b><small>${safe(a.detail)}</small></span><small>${labelDate(a.date)}</small></div>`).join("")||'<div class="empty">Belum ada riwayat.</div>';
-}
-
-/* SETTINGS & BACKUP */
-$("settingsForm").onsubmit=async e=>{
- e.preventDefault();const f=new FormData(e.target);
- state.settings.name=f.get("name");state.settings.opening=Number(f.get("opening")||0);
- log("UPDATE","Settings","settings","Business settings updated");
- await save();refresh();toast("Pengaturan disimpan");
-};
-function backup(){
- const data={format:"VCP_BACKUP_V2",created:new Date().toISOString(),state};
- download("vicecityphone-backup.json",JSON.stringify(data,null,2),"application/json");
-}
-async function restoreBackup(e){
- const file=e.target.files[0];if(!file)return;
- try{
-  const data=JSON.parse(await file.text());
-  if(data.format!=="VCP_BACKUP_V2"||!data.state||!Array.isArray(data.state.units)||!Array.isArray(data.state.transactions)||!Array.isArray(data.state.sales))throw new Error("Format backup tidak valid.");
-  if(!confirm("Restore akan mengganti seluruh data saat ini. Lanjutkan?"))return;
-  state=data.state;
-  state.settings=state.settings||{name:"VICECITYPHONE",opening:0};
-  for(const k of ["units","transactions","sales","employees","followups","audit"])if(!Array.isArray(state[k]))state[k]=[];
-  await save();refresh();toast("Backup berhasil dipulihkan");
- }catch(err){alert("Restore gagal: "+err.message)}
- e.target.value="";
-}
-
-/* RENDER */
-function renderPage(page){
- if(page==="dashboard")renderDashboard();
- if(page==="cashflow")renderCash();
- if(page==="inventory")renderUnits();
- if(page==="followups")renderFollowups();
- if(page==="sales")renderSales();
- if(page==="reports")renderReports();
- if(page==="employees")renderEmployees();
- if(page==="history")renderAudit();
- if(page==="settings"){
-  $("businessName").value=state.settings.name||"";
-  $("opening").value=state.settings.opening||0;
- }
-}
-function refresh(){
- renderDashboard();
- if($("cashflow").classList.contains("active"))renderCash();
- if($("inventory").classList.contains("active"))renderUnits();
- if($("followups").classList.contains("active"))renderFollowups();
- if($("sales").classList.contains("active"))renderSales();
- if($("reports").classList.contains("active"))renderReports();
- if($("employees").classList.contains("active"))renderEmployees();
- if($("history").classList.contains("active"))renderAudit();
-}
-
-/* START */
-(async function init(){
- try{
-  db=await openDB();
-  const saved=await loadDB();
-  if(saved)state=saved;
-  state.settings=state.settings||{name:"VICECITYPHONE",opening:0};
-  for(const k of ["units","transactions","sales","employees","followups","audit"])if(!Array.isArray(state[k]))state[k]=[];
-  $("dbStatus").textContent="Connected";
-  gate();
- }catch(e){
-  document.body.innerHTML='<div style="padding:30px;color:white">Database gagal dibuka. Coba gunakan Safari atau Chrome versi terbaru. Detail: '+safe(e.message)+'</div>';
- }
-})();
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+render();
 </script>
 </body>
 </html>
